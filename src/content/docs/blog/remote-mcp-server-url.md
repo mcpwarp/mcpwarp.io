@@ -19,13 +19,13 @@ An MCP server can talk to a client in two ways. Over stdio, the client launches 
 https://notes-anatoly.tunnel.mcpwarp.io/mcp
 ```
 
-The URL is what you paste into a client. If the client runs on your machine (Claude Code, VS Code), `http://localhost:8765/mcp` can work. If the client runs in someone else's data centre (claude.ai, ChatGPT), the request comes from their servers, which can't reach your laptop, so the URL has to be public HTTPS. [Why claude.ai can't connect to your local MCP server](/blog/claude-ai-localhost-mcp-server/) explains that in detail, and [What is MCP](/docs/concepts/what-is-mcp/) covers the protocol itself.
+The URL is what you paste into a client. If the client runs on your machine (Claude Code, VS Code), `http://localhost:8765/mcp` can work. If the client runs in someone else's data centre (claude.ai, ChatGPT), the request comes from their servers, which can't reach your laptop, so the URL has to be public HTTPS. [Why claude.ai can't connect to your local MCP server](/blog/claude-ai-localhost-mcp-server/) explains that in detail, and [What is MCP](/docs/concepts/what-is-mcp/) covers the protocol itself. A server that only speaks stdio needs a bridge to HTTP first; [Use a stdio MCP server in claude.ai and ChatGPT without deploying it](/blog/stdio-mcp-server-to-http/) covers the options.
 
-A lot of people still wire remote servers into Claude Desktop through JSON config and [mcp-remote](https://github.com/geelen/mcp-remote), which had about 5.0 million npm downloads between 9 September and 8 October 2026 ([npm API](https://api.npmjs.org/downloads/point/last-month/mcp-remote)). mcp-remote goes the other direction from a tunnel: it lets a stdio-only client reach a server that already has a URL. Every client below can take the URL directly.
+A lot of people still wire remote servers into Claude Desktop through JSON config and [mcp-remote](https://github.com/punkpeye/mcp-remote), which had about 5.0 million npm downloads between 9 September and 8 October 2026 ([npm API](https://api.npmjs.org/downloads/point/last-month/mcp-remote)). mcp-remote goes the other direction from a tunnel: it lets a stdio-only client reach a server that already has a URL. Every client below can take the URL directly.
 
 ## Get a URL for a server on your machine
 
-The rest of this page works with any public Streamable HTTP URL: your own reverse proxy, Cloudflare Tunnel with Access, ngrok with an auth layer, or [mcptunnels](https://github.com/terragohan/mcptunnels) (free, but the URL expires after 24 hours). The examples use MCP Warp, the tunnel we build.
+The rest of this page works with any public Streamable HTTP URL: your own reverse proxy, Cloudflare Tunnel with Access, ngrok with an auth layer, or [mcptunnels](https://github.com/terragohan/mcptunnels) (free, but the URL expires after 24 hours). [ngrok alternative for MCP](/blog/ngrok-alternative-for-mcp/) compares the tunnels. The examples use MCP Warp, the tunnel we build.
 
 The first run, once:
 
@@ -96,7 +96,7 @@ Both use custom connectors, and Anthropic documents the same steps for each.
 
 Custom connectors are available "for users on Free, Pro, Max, Team, and Enterprise plans", and "Free users are limited to one custom connector" ([Anthropic help](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)).
 
-The connector also reaches your phone. Per Anthropic, "Once you connect to a service on Claude or Claude Desktop, it will be available to use the next time you log in to your account on Claude for iOS or Android" ([Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)). Installing connectors on mobile itself is still in beta, so add it on the web or desktop first.
+The connector also reaches your phone. Per Anthropic, "Once you connect to a service on Claude or Claude Desktop, it will be available to use the next time you log in to your account on Claude for iOS or Android" ([Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)). Installing connectors on mobile itself is still in beta, so add it on the web or desktop first. [Use your laptop's MCP servers from the Claude app on your phone](/blog/claude-mobile-app-mcp-server/) covers what has to stay running.
 
 Anthropic also runs its own [MCP tunnels](https://claude.com/docs/connectors/mcp-tunnels/overview), but they are for organizations on the Enterprise plan, by request.
 
@@ -169,3 +169,6 @@ If claude.ai says "Couldn't reach the MCP server", work through [the checklist f
 
 - [Why claude.ai can't connect to your local MCP server (and how to fix it)](/blog/claude-ai-localhost-mcp-server/)
 - ["Couldn't reach the MCP server" in Claude: a checklist](/blog/couldnt-reach-the-mcp-server/)
+- [Use your laptop's MCP servers from the Claude app on your phone](/blog/claude-mobile-app-mcp-server/)
+- [ngrok alternative for MCP: ngrok vs Cloudflare Tunnel vs Tailscale Funnel vs MCP Warp](/blog/ngrok-alternative-for-mcp/)
+- [Use a stdio MCP server in claude.ai and ChatGPT without deploying it](/blog/stdio-mcp-server-to-http/)

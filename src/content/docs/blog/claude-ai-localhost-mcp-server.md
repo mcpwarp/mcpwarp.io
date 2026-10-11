@@ -88,12 +88,12 @@ As of 7 October 2026. Check each project's page for current terms.
 | Option | Cost | Needs your own domain | Auth handled for you | stdio | URL stays the same |
 | --- | --- | --- | --- | --- | --- |
 | Deploy the server to a host | Hosting cost | No, most hosts give you a subdomain | No, you build it | Needs a bridge | Yes |
-| [ngrok](https://ngrok.com/docs/using-ngrok-with/using-mcp) plus your own auth | Free tier and paid plans | No, ngrok gives you a hostname | Partly (Traffic Policy rules, no MCP OAuth) | Needs a bridge | See ngrok's pricing page |
+| [ngrok](https://ngrok.com/docs/using-ngrok-with/using-mcp) plus your own auth | Free tier and paid plans | No, ngrok gives you a hostname | Partly (Traffic Policy rules, no MCP OAuth) | Needs a bridge | Yes, one auto-assigned dev domain on Free |
 | Cloudflare Tunnel plus Access | Free | Yes, a domain on Cloudflare | You configure Access and an identity provider | Needs a bridge | Yes |
 | [mcptunnels](https://github.com/terragohan/mcptunnels) | Free | No, it uses its relay's hostname | Yes, by default | Yes | No, random URL, expires after 24h |
 | MCP Warp | Free (100 requests/month), then $5 or $10/month | No, URLs are under `tunnel.mcpwarp.io` | Yes, OAuth at the edge | Yes | Yes, named per server |
 | [Anthropic MCP tunnels](https://claude.com/docs/connectors/mcp-tunnels/overview) | Enterprise plan only, by request | No, Anthropic assigns one | No, OAuth on each server is yours | No, Streamable HTTP only | Yes |
-| [OpenAI Secure MCP Tunnel](https://github.com/openai/tunnel-client) | Free, open source | No | n/a | Yes | n/a, OpenAI products only |
+| [OpenAI Secure MCP Tunnel](https://github.com/openai/tunnel-client) | Open-source client; no cost stated | No | n/a | Yes | n/a, OpenAI products only |
 
 A few notes on the rows:
 

@@ -52,3 +52,5 @@ Each stdio server gets a small local HTTP endpoint that turns Streamable HTTP re
 - On Windows, process cleanup is best-effort and only the direct child is killed.
 - On Windows, `.cmd`/`.bat` shims aren't launched directly — point `command` at the underlying `.js` file via `node` instead.
 - If the child crashes 10 times in a row without a 60-second healthy run, mcpwarp stops restarting it and requests get a 502 with "local server '&lt;name&gt;' is not running". Run with `--verbose` to see why it's crashing.
+
+See also: [Use a stdio MCP server in claude.ai and ChatGPT without deploying it](/blog/stdio-mcp-server-to-http/), which compares this with supergateway, mcp-proxy, mcptunnels and OpenAI's tunnel.

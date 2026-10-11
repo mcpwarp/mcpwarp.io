@@ -1,6 +1,6 @@
 ---
 title: "Introducing MCP Warp: ngrok for MCP servers"
-date: 2026-10-10
+date: 2026-10-10T08:00:00Z
 excerpt: MCP Warp is ngrok for MCP servers. It gives a server on your machine a public, OAuth-protected URL that works in claude.ai and ChatGPT.
 description: MCP Warp is ngrok for MCP servers. It gives a server on your machine a public, OAuth-protected URL that works in claude.ai and ChatGPT.
 authors: anatoly
@@ -8,6 +8,8 @@ draft: false
 ---
 
 **MCP Warp gives the MCP servers on your machine a public HTTPS URL with OAuth in front of it, so claude.ai, ChatGPT and the Claude mobile apps can use them while the server keeps running locally.**
+
+If you've used [AnkiMCP](https://ankimcp.ai/), MCP Warp is from the same person. I built it because I kept needing a simple way to give a local MCP server a public URL.
 
 ## The problem
 
@@ -80,7 +82,7 @@ Paste the URL into claude.ai or ChatGPT as a custom connector and complete the s
 
 ## Where it fits
 
-ngrok and Cloudflare Tunnel will give you a public URL too, but OAuth and the stdio bridge are yours to set up, and Cloudflare Tunnel also needs a domain on Cloudflare. OpenAI's Secure MCP Tunnel is free and handles stdio, but it only serves OpenAI products such as ChatGPT and Codex. Anthropic's own MCP tunnels are for organizations on the Claude Enterprise plan, by request. MCP Warp is for the person in between: one named URL with OAuth already in front of it, usable from Claude and ChatGPT.
+ngrok and Cloudflare Tunnel will give you a public URL too, but OAuth and the stdio bridge are yours to set up, and Cloudflare Tunnel also needs a domain on Cloudflare. OpenAI's Secure MCP Tunnel has an open-source client and handles stdio, but it only serves OpenAI products such as ChatGPT and Codex. Anthropic's own MCP tunnels are for organizations on the Claude Enterprise plan, by request. MCP Warp is for the person in between: one named URL with OAuth already in front of it, usable from Claude and ChatGPT.
 
 MCP Warp isn't certified by Anthropic or OpenAI; it's built to work with Claude and ChatGPT as a standard Streamable HTTP MCP client.
 
