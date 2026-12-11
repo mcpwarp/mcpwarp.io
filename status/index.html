@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Warp Service Announcements</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #5b5b5b;
+    --border: #e2e2e2;
+    --ok-bg: #e6f6ec;
+    --ok-fg: #14532d;
+    --ok-dot: #22a55a;
+    --warn-bg: #fff7e6;
+    --warn-fg: #7a4a00;
+    --warn-dot: #e0a300;
+    --bad-bg: #fdecec;
+    --bad-fg: #7a1c1c;
+    --bad-dot: #d64545;
+    --off-bg: #f0f0f0;
+    --off-fg: #4a4a4a;
+    --off-dot: #9a9a9a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --fg: #f0f0f0;
+      --muted: #a0a0a0;
+      --border: #2a2d33;
+      --ok-bg: #103c22;
+      --ok-fg: #8ce0ac;
+      --warn-bg: #3d2f06;
+      --warn-fg: #ffd580;
+      --bad-bg: #3d1414;
+      --bad-fg: #ff9a9a;
+      --off-bg: #23262b;
+      --off-fg: #b8b8b8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 1.5rem;
+  }
+  h2 {
+    font-size: 1rem;
+    margin: 2rem 0 0.5rem;
+  }
+  .notice-card {
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+  }
+  .notice-card + .notice-card {
+    margin-top: 0.85rem;
+  }
+  .notice-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-weight: 700;
+  }
+  .notice-title .dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .notice-window {
+    margin: 0.85rem 0 0.4rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  ul.notice-window {
+    padding-left: 1.25rem;
+  }
+  ul.notice-window li + li {
+    margin-top: 0.2rem;
+  }
+  .notice-body {
+    margin: 0 0 0.75rem;
+    font-weight: 400;
+  }
+  .notice-posted {
+    margin: 0;
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
+  .last-updated {
+    margin: 0.6rem 0 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .how-it-works {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .how-it-works p { margin: 0.5rem 0; }
+  .how-it-works a { color: inherit; }
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>MCP Warp Service Announcements</h1>
+  <p class="last-updated">Maintenance happens every Saturday, 04:00–08:00 UTC. Services may be unavailable during this window.</p>
+
+  <!-- ===================== EDIT HERE ===================== -->
+  <!--
+    This block holds a LIST of notice cards, newest on top. When there's
+    something new to announce, add a new card at the top rather than
+    replacing what's there; older notices (including resolved/completed
+    ones) stay below as history — don't delete them. Always update the
+    "Last updated" timestamp below when you edit this block.
+
+    Timestamps: UTC only, always written as "YYYY-MM-DD HH:MM UTC" —
+    no local time zones or location names anywhere on this page.
+
+    Components to reference: Website, Dashboard, API, Tunnel relay,
+    Sign-in, Community Forum.
+
+    Template — scheduled maintenance:
+    <div class="notice-card" style="background:var(--warn-bg);color:var(--warn-fg)">
+      <p class="notice-title">
+        <span class="dot" style="background:var(--warn-dot)"></span>
+        Scheduled maintenance
+      </p>
+      <p class="notice-window">September 3, 2026 · 02:00–03:00 UTC (~1 hour)</p>
+      <p class="notice-body">
+        Tunnel relay will be unavailable during this window. Tunnels
+        reconnect automatically afterwards — no action needed.
+      </p>
+      <p class="notice-posted">Posted 2026-09-01 14:00 UTC</p>
+    </div>
+
+    Template — incident:
+    <div class="notice-card" style="background:var(--bad-bg);color:var(--bad-fg)">
+      <p class="notice-title">
+        <span class="dot" style="background:var(--bad-dot)"></span>
+        Investigating an incident
+      </p>
+      <p class="notice-window">Tunnel relay — connection failures</p>
+      <p class="notice-body">
+        Tunnel connections began failing intermittently around 02:10 UTC;
+        we're investigating the cause. Next update expected by
+        2026-09-03 03:15 UTC.
+      </p>
+      <p class="notice-posted">Posted 2026-09-03 02:14 UTC · Last update 2026-09-03 02:40 UTC</p>
+    </div>
+
+    Resolved variant — once fixed, replace the body and posted lines:
+      <p class="notice-body">
+        Resolved — tunnel connections are working normally again; root
+        cause was &lt;summary&gt;.
+      </p>
+      <p class="notice-posted">Posted 2026-09-03 02:14 UTC · Resolved 2026-09-03 03:05 UTC</p>
+
+    Empty state — delete this card when you add the first notice:
+  -->
+  <div class="notice-card" style="background:var(--off-bg);color:var(--off-fg)">
+    <p class="notice-title">
+      <span class="dot" style="background:var(--off-dot)"></span>
+      No notices posted
+    </p>
+  </div>
+  <p class="last-updated">Last updated: 2026-12-11 UTC</p>
+  <!-- ===================== END EDIT HERE ===================== -->
+
+  <h2>How this page works</h2>
+  <div class="how-it-works">
+    <p>
+      This page is updated by hand when maintenance is scheduled or when
+      we become aware of an issue affecting the Website, Dashboard, API,
+      Tunnel relay, Sign-in, or Community Forum. It is not backed by
+      automated monitoring.
+    </p>
+    <p>
+      The absence of a notice above does not guarantee that everything is
+      working. If you run into a problem that isn't listed here, please
+      report it on the <a href="https://forum.mcpwarp.io">community
+      forum</a>.
+    </p>
+  </div>
+
+  <footer>
+    <p><a href="https://mcpwarp.io">&larr; Back to mcpwarp.io</a></p>
+  </footer>
+</main>
+</body>
+</html>

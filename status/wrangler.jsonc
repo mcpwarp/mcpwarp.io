@@ -1,0 +1,22 @@
+{
+	"name": "mcpwarp-status",
+	"compatibility_date": "2026-08-28",
+
+	// "directory" is resolved relative to this config file's location
+	// (status/), so "./" serves everything in status/ except this file
+	// itself and anything listed in .assetsignore. No not_found_handling
+	// is set: there's no custom 404.html here, so the runtime default
+	// (plain 404 response) applies.
+	"assets": {
+		"directory": "./"
+	},
+
+	// Live on the status.mcpwarp.io custom domain (see below); the
+	// *.workers.dev URL and preview URLs are disabled.
+	"workers_dev": false,
+	"preview_urls": false,
+
+	"routes": [
+		{ "pattern": "status.mcpwarp.io", "custom_domain": true }
+	]
+}
