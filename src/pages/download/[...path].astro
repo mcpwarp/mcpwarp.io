@@ -1,0 +1,47 @@
+---
+// /download/ for the desktop app. A rest route so getStaticPaths can skip the
+// page entirely: it's only built while showDownloadPage is true (release live,
+// or any dev run). See src/data/desktopDownloads.ts.
+import Marketing from '../../layouts/Marketing.astro';
+import DesktopDownload from '../../components/DesktopDownload.astro';
+import { showDownloadPage } from '../../data/desktopDownloads';
+
+export function getStaticPaths() {
+  return showDownloadPage ? [{ params: { path: undefined } }] : [];
+}
+---
+
+<Marketing
+  title="Download"
+  description="Download the MCP Warp desktop app for macOS, Windows and Linux."
+  documentTitle="Download MCP Warp for macOS, Windows and Linux"
+>
+  <section class="download">
+    <h1>Download MCP Warp</h1>
+    <p class="intro">
+      The desktop app is the same mcpwarp tunnel as the CLI, in a window with a menu bar or tray
+      icon. Sign in, add a server, and paste its public address into Claude, ChatGPT or another AI
+      app.
+    </p>
+    <DesktopDownload />
+  </section>
+</Marketing>
+
+<style>
+  .download {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 3rem;
+  }
+  .download h1 {
+    color: var(--sl-color-white);
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+  }
+  .intro {
+    max-width: 42rem;
+    margin: 0 0 2rem;
+    font-size: 1.125rem;
+    color: var(--sl-color-gray-2);
+  }
+</style>

@@ -24,13 +24,25 @@ export const providers: Provider[] = [
   },
   {
     name: 'Brevo',
-    purpose: 'Transactional email (EU): administrator notices, including abuse flags, and plan-change emails to users',
+    purpose: 'Transactional email (EU): administrator notices, including abuse flags, plan-change emails to users, and forum email notifications',
     selfHosted: false,
     privacyUrl: 'https://www.brevo.com/legal/privacypolicy/',
   },
   {
+    name: 'Backblaze B2',
+    purpose: 'Storage for files uploaded to the community forum (EU)',
+    selfHosted: false,
+    privacyUrl: 'https://www.backblaze.com/company/policy/privacy',
+  },
+  {
+    name: 'Discourse',
+    purpose: 'Community forum',
+    selfHosted: true,
+    privacyUrl: 'https://www.discourse.org/privacy',
+  },
+  {
     name: 'Keycloak',
-    purpose: 'Authentication for the dashboard, CLI, and MCP-client OAuth',
+    purpose: 'Authentication for the forum, dashboard, CLI, and MCP-client OAuth',
     selfHosted: true,
     privacyUrl: 'https://www.keycloak.org/privacy',
   },

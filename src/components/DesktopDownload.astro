@@ -1,0 +1,328 @@
+---
+// Desktop app download block: one primary button picked for the visitor's
+// OS and CPU, plus every build listed by platform. Sourced from
+// src/data/desktopDownloads.ts. Without JS the primary button stays hidden
+// and the full list does the job.
+import { Icon } from '@astrojs/starlight/components';
+import {
+  desktopAssets,
+  desktopDownloadUrl,
+  desktopReleasesUrl,
+  desktopRepoUrl,
+  type DesktopOs,
+} from '../data/desktopDownloads';
+
+const platforms: { os: DesktopOs; name: string; icon: 'apple' | 'seti:windows' | 'linux' }[] = [
+  { os: 'macos', name: 'macOS', icon: 'apple' },
+  { os: 'windows', name: 'Windows', icon: 'seti:windows' },
+  { os: 'linux', name: 'Linux', icon: 'linux' },
+];
+---
+
+<div class="desktop-download">
+  <div class="primary">
+    <p class="primary-fallback" data-dd-fallback>Pick the build for your system below.</p>
+    <div class="cta-row" data-dd-buttons hidden>
+      <a class="cta cta-primary" data-dd-main href="#downloads">
+        <Icon name="download" />
+        <span class="cta-text">
+          <span data-dd-main-title>Download</span>
+          <span class="cta-sub" data-dd-main-sub></span>
+        </span>
+      </a>
+      <a class="cta cta-secondary" data-dd-alt href="#downloads" hidden>
+        <Icon name="download" />
+        <span class="cta-text">
+          <span data-dd-alt-title>Download</span>
+          <span class="cta-sub" data-dd-alt-sub></span>
+        </span>
+      </a>
+    </div>
+    <p class="primary-hint" data-dd-hint hidden>
+      <span data-dd-hint-windows hidden
+        >The Windows installer isn't code-signed yet, so SmartScreen will warn you on first run. See
+        the <a href="#windows">Windows notes</a>.
+      </span>
+      Other platforms and builds are listed below.
+    </p>
+  </div>
+
+  <div class="platforms" id="downloads">
+    {
+      platforms.map((platform) => (
+        <section class="platform" id={platform.os} data-os-name={platform.name}>
+          <h2>
+            <Icon name={platform.icon} size="1.25em" />
+            {platform.name}
+          </h2>
+          <ul class="assets">
+            {desktopAssets
+              .filter((asset) => asset.os === platform.os)
+              .map((asset) => (
+                <li>
+                  <a
+                    class="asset"
+                    href={desktopDownloadUrl(asset)}
+                    data-os={asset.os}
+                    data-arch={asset.arch}
+                    data-kind={asset.kind}
+                    data-label={asset.label}
+                  >
+                    <Icon name="download" />
+                    <span class="asset-label">{asset.label}</span>
+                    <code class="asset-file">{asset.file}</code>
+                  </a>
+                </li>
+              ))}
+          </ul>
+          <ul class="notes">
+            {platform.os === 'macos' && (
+              <>
+                <li>Apple Silicon only for now. There is no Intel build.</li>
+                <li>Requires macOS 13.5 or later.</li>
+                <li>Signed and notarized.</li>
+              </>
+            )}
+            {platform.os === 'windows' && (
+              <>
+                <li>
+                  The installers aren't code-signed yet. On first run Windows SmartScreen shows
+                  “Windows protected your PC”: click <strong>More info</strong>, then{' '}
+                  <strong>Run anyway</strong>.
+                </li>
+                <li>Machines with Smart App Control enabled block the installer outright.</li>
+                <li>
+                  The x64 installer also runs on Windows on Arm, but on arm64 machines use the arm64
+                  installer.
+                </li>
+              </>
+            )}
+            {platform.os === 'linux' && (
+              <>
+                <li>.deb for Debian and Ubuntu (built on Ubuntu 22.04).</li>
+                <li>AppImage for other distributions.</li>
+              </>
+            )}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <p class="meta">
+    Open source under the MIT License. <a href={desktopRepoUrl}>Source code</a> ·
+    <a href={desktopReleasesUrl}>All releases</a>
+  </p>
+</div>
+
+<script>
+  type Os = 'macos' | 'windows' | 'linux';
+  type Detected = { os: Os; arm64: boolean };
+
+  type UaData = {
+    platform?: string;
+    mobile?: boolean;
+    getHighEntropyValues?: (hints: string[]) => Promise<{ architecture?: string; bitness?: string }>;
+  };
+
+  async function detect(): Promise<Detected | null> {
+    const uaData = (navigator as Navigator & { userAgentData?: UaData }).userAgentData;
+    const ua = navigator.userAgent;
+    const platform = uaData?.platform || navigator.platform || '';
+    const hay = `${platform} ${ua}`;
+
+    // Android reports Linux and iPadOS reports a Mac; neither can run the app.
+    if (uaData?.mobile || /Android|iPhone|iPad|iPod|CrOS|Chrome OS/i.test(hay)) return null;
+    if (/Mac|macOS/.test(platform) && navigator.maxTouchPoints > 1) return null;
+
+    let os: Os;
+    if (/\bWin/.test(hay)) os = 'windows';
+    else if (/Mac|macOS/.test(hay)) os = 'macos';
+    else if (/Linux/.test(hay)) os = 'linux';
+    else return null;
+
+    // Only report arm64 when the browser positively says so; x64 otherwise.
+    let arm64 = /aarch64|arm64/i.test(hay);
+    if (uaData?.getHighEntropyValues) {
+      try {
+        const { architecture, bitness } = await uaData.getHighEntropyValues(['architecture', 'bitness']);
+        if (architecture === 'arm' && bitness === '64') arm64 = true;
+      } catch {
+        // Hints refused; keep the userAgent guess.
+      }
+    }
+    return { os, arm64 };
+  }
+
+  function findAsset(root: HTMLElement, os: Os, arch: string, kind: string) {
+    return root.querySelector<HTMLAnchorElement>(
+      `a.asset[data-os="${os}"][data-arch="${arch}"][data-kind="${kind}"]`,
+    );
+  }
+
+  function fill(button: HTMLAnchorElement, asset: HTMLAnchorElement, title: string) {
+    button.href = asset.href;
+    button.querySelector('[data-dd-main-title], [data-dd-alt-title]')!.textContent = title;
+    button.querySelector('.cta-sub')!.textContent = asset.dataset.label ?? '';
+    button.hidden = false;
+  }
+
+  document.querySelectorAll<HTMLElement>('.desktop-download').forEach(async (root) => {
+    const detected = await detect();
+    if (!detected) return;
+
+    const { os, arm64 } = detected;
+    // macOS only has an Apple Silicon build.
+    const arch = os === 'macos' || arm64 ? 'arm64' : 'x64';
+    const kind = os === 'macos' ? 'dmg' : os === 'windows' ? 'exe' : 'deb';
+    const main = findAsset(root, os, arch, kind);
+    if (!main) return;
+
+    const osName = root.querySelector<HTMLElement>(`#${os}`)?.dataset.osName ?? '';
+    fill(root.querySelector<HTMLAnchorElement>('[data-dd-main]')!, main, `Download for ${osName}`);
+
+    // deb vs AppImage can't be detected, so offer both on Linux.
+    if (os === 'linux') {
+      const appImage = findAsset(root, os, arch, 'appimage');
+      if (appImage) fill(root.querySelector<HTMLAnchorElement>('[data-dd-alt]')!, appImage, 'Download AppImage');
+    }
+
+    root.querySelector<HTMLElement>('[data-dd-hint-windows]')!.hidden = os !== 'windows';
+    root.querySelector<HTMLElement>('[data-dd-fallback]')!.hidden = true;
+    root.querySelector<HTMLElement>('[data-dd-buttons]')!.hidden = false;
+    root.querySelector<HTMLElement>('[data-dd-hint]')!.hidden = false;
+  });
+</script>
+
+<style>
+  .desktop-download [hidden] {
+    display: none;
+  }
+
+  .primary {
+    margin-bottom: 2.5rem;
+  }
+  .primary-fallback,
+  .primary-hint {
+    margin: 0;
+    color: var(--sl-color-gray-3);
+  }
+  .primary-hint {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+  .primary-hint a,
+  .meta a {
+    color: var(--sl-color-accent-high);
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 0.5rem;
+    padding: 0.65rem 1.4rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .cta-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .cta-sub {
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+  .cta-primary {
+    background-color: var(--color-accent-400);
+    color: var(--color-gray-950);
+  }
+  .cta-primary:hover {
+    background-color: var(--color-accent-300);
+  }
+  .cta-secondary {
+    background-color: transparent;
+    color: var(--sl-color-white);
+    border: 1px solid var(--sl-color-gray-3);
+  }
+  .cta-secondary:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-accent-high);
+  }
+
+  .platforms {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .platforms {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .platform {
+    min-width: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+  }
+  .platform h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    color: var(--sl-color-white);
+  }
+  .assets {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .asset {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.5rem;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: var(--sl-color-white);
+  }
+  .asset:hover {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-accent-high);
+  }
+  .asset-label {
+    font-weight: 600;
+  }
+  .asset-file {
+    grid-column: 2;
+    font-size: 0.8rem;
+    color: var(--sl-color-gray-3);
+    overflow-wrap: anywhere;
+  }
+  .notes {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--sl-color-gray-3);
+  }
+  .notes li + li {
+    margin-top: 0.35rem;
+  }
+
+  .meta {
+    margin: 2rem 0 0;
+    color: var(--sl-color-gray-3);
+  }
+</style>

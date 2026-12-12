@@ -1,0 +1,34 @@
+---
+title: Control KiCad from claude.ai and ChatGPT with KiCAD-MCP-Server
+description: Build mixelpixx's KiCAD-MCP-Server and expose it through MCP Warp so claude.ai, ChatGPT and the Claude phone app can run DRC and export Gerbers.
+---
+
+**Run DRC and ERC, export Gerber, PDF, SVG, BOM and netlist files, and search JLCPCB parts for a KiCad board from claude.ai or ChatGPT, with MCP Warp running KiCAD-MCP-Server.**
+
+[mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) has over 200 tools. There's no add-on inside KiCad: the server drives KiCad's `pcbnew` Python module from outside the app.
+
+:::note[Not yet validated]
+This recipe follows the project's README and hasn't been tested end to end yet.
+:::
+
+## What you need
+
+- KiCad 9.0 or later, with its `pcbnew` Python module.
+- A build of [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) from source, which needs Node.js 18 or later. The server isn't published as a package.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## Set it up
+
+1. Clone and build the server, run its setup script for your OS, and find the `PYTHONPATH` of your KiCad install, as the [KiCAD-MCP-Server README](https://github.com/mixelpixx/KiCAD-MCP-Server) describes.
+2. In MCP Warp, click **Add server**, then **Custom command**. This card appears only in the app's developer mode (see [If the server isn't on npm or PyPI](/docs/how-to/expose-a-stdio-server/#if-the-server-isnt-on-npm-or-pypi)); without it, use the CLI with [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+3. In **Command**, paste the line below, with the path to your clone:
+
+   ```sh
+   node /path/to/KiCAD-MCP-Server/dist/index.js
+   ```
+
+4. Under **Settings**, click **+ Add setting** for `PYTHONPATH` (your KiCad Python path) and for `LOG_LEVEL` = `info`.
+5. Set **Name** to `kicad` and click **Add server**.
+6. When the row shows **Online**, copy its public address with **Copy**, and add it as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+
+File paths in your prompts are paths on the computer running MCP Warp.

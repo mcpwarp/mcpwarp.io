@@ -1,0 +1,148 @@
+---
+title: Expose a stdio MCP server as a public Streamable HTTP URL
+description: Configure mcpwarp to spawn a local stdio MCP server and give it a public, OAuth-protected Streamable HTTP URL.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+**Add your stdio MCP server to MCP Warp, as an npm or PyPI package in the Desktop app or as any command with the CLI, and it starts the server for you and gives it a public, OAuth-protected Streamable HTTP URL.**
+
+Web clients like claude.ai and ChatGPT can't spawn a process on your machine, so a stdio server needs two things before they can use it: a bridge that turns HTTP requests into stdio messages, and a public URL that points at that bridge. Usually that means running supergateway or mcp-proxy plus a separate tunnel. mcpwarp does both in one step: it spawns your command, bridges it to Streamable HTTP locally, and gives it a public URL.
+
+## Before you start
+
+- An MCP Warp account. Sign in once at [web.mcpwarp.io](https://web.mcpwarp.io) and choose a username.
+- For the CLI tab, the `mcpwarp` CLI installed and logged in ([Get started](/docs/get-started/)). For the Desktop app tab, [download the app](/download/) and sign in.
+
+## Add the server
+
+Pick how you run MCP Warp:
+
+<Tabs syncKey="agent">
+  <TabItem label="Desktop app">
+
+Use **From a package** when the server is published to npm or PyPI: its instructions give you an `npx …` or `uvx …` line. The app installs the package once, starts its program directly (not through `npx` or `uvx`) and talks to it over stdin/stdout. Node.js and uv come with the app and packages always use those, so the server needs nothing installed on your computer.
+
+#### Add the server from a package
+
+1. Click **Add server**, then **From a package**. If you have no servers yet, the window shows these choices right away.
+
+   ![The Desktop app's "Add a server" dialog with two cards: "Running on my computer" and "From a package".](../../../../assets/screenshots/desktop-add-server.png)
+
+2. In **Package**, paste the line from the server's instructions:
+
+   ```sh
+   uvx mcp-for-blender
+   ```
+
+   The app fills in the package, **Where it's from**, the version and the options from that line. You can also paste the JSON block from a client config, or type just the package name. When it finds the package, it says so under the field, like "Found: mcp-for-blender 2.5.2 on PyPI", followed by the package's description.
+
+3. Check that **Where it's from** says **PyPI (Python)** for a `uvx` line, or **npm (JavaScript)** for an `npx` line. PyPI has no name suggestions, so type PyPI names exactly.
+4. **Version** shows the version the app found, here `2.5.2`. Before you paste anything, the empty field shows `latest` as a placeholder. The exact version is pinned when you add the server, even if the field is empty. It never updates by itself; to change it later, remove the server and add it again.
+
+   ![The Desktop app's "From a package" form filled in from "uvx mcp-for-blender": the note "Found: mcp-for-blender 2.5.2 on PyPI" under Package, Where it's from set to PyPI (Python), Version 2.5.2, and an empty Options for the server field.](../../../../assets/screenshots/desktop-from-a-package-filled.png)
+
+5. **Options for the server** are the server's arguments, one per line. A pasted line fills them in; for `uvx mcp-for-blender` the field stays empty.
+6. If the server reads environment variables, click **+ Add setting** under **Settings** for each one and fill in its name and value. They're kept in your system keychain.
+7. Leave **More options** closed unless the server needs it (see [If it doesn't start](#if-it-doesnt-start)).
+8. **Name** is filled in from the package: `mcp-for-blender`. Keep it or pick your own; whatever you choose becomes part of the public address. Use lowercase letters, numbers and hyphens, up to 30 characters. A server can't be renamed later; you'd remove it and add it again, which changes its address.
+9. Read "This runs someone else's code on your computer." and tick **I trust this package**.
+
+   ![The lower half of the same form: + Add setting, More options, Name mcp-for-blender, the box "This runs someone else's code on your computer." with I trust this package ticked, and Cancel, Test only and Add server in the footer.](../../../../assets/screenshots/desktop-from-a-package-name.png)
+
+10. Optionally click **Test only** to install and start the server before you add it. The test panel shows how far it got. For PyPI packages, uv downloads Python itself the first time you install one, so the first test or install can take a while.
+11. Click **Add server**.
+
+{/* SCREENSHOT: the Test only test panel for mcp-for-blender showing a passed result. */}
+
+The server starts as soon as you add it, and again whenever the app starts. Its row shows **Online** and its public address, like `https://mcp-for-blender-anatoly.tunnel.mcpwarp.io/mcp`, with **Copy** next to it. Until it's online, the row says "public address appears once online".
+
+![The Desktop app's server list: mcp-for-blender Online, from PyPI, with its public address and a Copy button; local-3141 Paused with "paused, no public address".](../../../../assets/screenshots/desktop-servers.png)
+
+Only the `/mcp` path is forwarded. Copy the address with **Copy** rather than typing it; any other path returns `404`.
+
+To add the server to an AI app, click **?** next to its name. It opens "Add this server to an AI app" with tabs for **Claude**, **ChatGPT** and **Other**. The **Claude** tab says where to paste the address in Claude, shows the address with **Copy**, and notes that Claude asks you to sign in to mcpwarp the first time. The screenshot shows it for another server, `local-3141`.
+
+![The "Add this server to an AI app" popover opened from the ? button on a server named local-3141, Claude tab selected: "In Claude, open Settings → Connectors → Add custom connector, and paste this address.", the address https://local-3141-example.tunnel.mcpwarp.io/mcp with a Copy button, "Claude asks you to sign in to mcpwarp the first time." and a Step-by-step guide link.](../../../../assets/screenshots/desktop-connect-popover.png)
+
+#### If the server isn't on npm or PyPI
+
+**From a package** installs only from the public npm and PyPI registries. It refuses Docker servers, packages with extras like `pkg[cli]`, custom registries and extra packages, and it doesn't read `~/.npmrc` or `uv.toml`.
+
+A server you run from a cloned repository or a local script can't be added this way. Use the CLI tab. The app also has a **Custom command** card that runs any program as a stdio server, but the card is hidden unless developer mode is on. To turn it on, quit the app and add `"dev_custom_command": true` to its own `config.json` (macOS: `~/Library/Application Support/io.mcpwarp.desktop/config.json`; other systems in [Where the app keeps its settings](/docs/desktop/settings/#where-the-app-keeps-its-settings)), or start the app with `MCPWARP_DEV=1` set.
+
+#### If it doesn't start
+
+If **Test only** says "This one runs as a web server", the package serves HTTP instead of stdio. Open **More options** and set **How it talks to mcpwarp** to **Web server (HTTP)**.
+
+If the test says "It took too long to answer", the message says which step: "The install didn't finish in 10 minutes. Check your internet connection.", "It didn't say hello within 25 seconds." (for PyPI also "A first Python run can be slow; try again.") or "It didn't list its tools within 30 seconds." These limits are fixed. If **Add server** hit the hello or listing limit, you can click **Add anyway**, and the app keeps trying to start the server after it's added.
+
+If the row shows "Keeps stopping" or "Couldn't start", click **Logs** on the row to see what the server printed, fix the cause, then click **Try again**. "This computer doesn't allow running “…”." with the program's name means your system refused to start the program; the app doesn't retry it by itself. If it shows "Couldn't install", check the package name, **Version** and your internet connection, then click **Try again**. More messages are in [Desktop troubleshooting](/docs/desktop/troubleshooting/).
+
+{/* SCREENSHOT: the Logs drawer for a package server that failed to start (row showing "Keeps stopping" or "Couldn't start"), with what the server printed. desktop-logs.png shows a healthy server ("Resumed", "Online at …") and doesn't fit here. Capture with the `example` account. */}
+
+  </TabItem>
+  <TabItem label="CLI">
+
+Use `"kind": "stdio"` when your MCP server is a command mcpwarp should spawn itself and talk to over stdin/stdout.
+
+#### Add the server to your config
+
+```json title="~/.mcpwarp/config.json"
+{
+  "servers": [
+    {
+      "name": "blender",
+      "kind": "stdio",
+      "command": "uvx",
+      "args": ["mcp-for-blender"]
+    }
+  ]
+}
+```
+
+- `command` — the executable to run.
+- `args` — arguments passed to it.
+- `env` — extra environment variables for the child process (optional; not needed here).
+- `name` — must match `^[a-z0-9]([a-z0-9-]*[a-z0-9])?$`, 1–30 characters, and be unique in your config. It's also the public URL slug. Renaming a server mints a brand-new URL; the old one lingers offline in the dashboard until you delete it.
+
+#### Start it
+
+```sh
+mcpwarp status   # validate the config first
+mcpwarp up
+```
+
+`mcpwarp up` spawns the command, speaks MCP over its stdin/stdout, and gives it a public URL:
+
+```
+NAME     KIND   URL
+blender  stdio  https://blender-anatoly.tunnel.mcpwarp.io/mcp
+```
+
+Only `/mcp` is forwarded. Give your MCP client the URL exactly as printed; any other path returns `404`.
+
+  </TabItem>
+</Tabs>
+
+## Connect your client
+
+Add the public URL as a custom connector in claude.ai, Claude Desktop or Claude Code ([Connect Claude](/docs/how-to/connect-claude/)), or in ChatGPT ([Connect ChatGPT](/docs/how-to/connect-chatgpt/)). Connectors you add on claude.ai also show up in the [Claude phone app](/docs/how-to/connect-claude/#claude-mobile-app).
+
+For ready-made recipes for Blender, Unity, Figma and other apps, see the [Cookbook](/docs/cookbook/).
+
+## How the stdio bridge works
+
+Each stdio server gets a small local HTTP endpoint that turns Streamable HTTP requests into newline-delimited JSON-RPC on the child process's stdin/stdout. It classifies messages by shape, so it supports both session-based MCP and the stateless 2026-07-28 generation of the protocol.
+
+## Limitations
+
+{/* TODO verify: which of these also apply to the Desktop app's package servers; the Desktop docs don't say. */}
+
+- No SSE resumability — there's no Last-Event-ID or replay, so a client has to re-issue a request if a stream drops.
+- On Windows, process cleanup is best-effort and only the direct child is killed.
+- On Windows, `.cmd`/`.bat` shims aren't launched directly — point `command` at the underlying `.js` file via `node` instead.
+- If a request arrives while the child is down, mcpwarp waits up to 5 seconds for it to respawn before answering 502 with `local server is not running`.
+- If the child crashes 10 times in a row without a 60-second healthy run, mcpwarp stops restarting it and requests get that 502. Run with `--verbose` to see why it's crashing.
+
+See also: [Use a stdio MCP server in claude.ai and ChatGPT without deploying it](/blog/stdio-mcp-server-to-http/), which compares this with supergateway, mcp-proxy, mcptunnels and OpenAI's tunnel.

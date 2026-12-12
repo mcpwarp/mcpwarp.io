@@ -3,23 +3,14 @@
 // mirrored inline (with an HTML comment pointing back here) in
 // src/content/docs/docs/how-to/billing.md, which can't import components.
 //
-// No provider is chosen yet. When one is, fill this in, e.g.:
-//
-// export const paymentProvider: PaymentProvider | null = {
-//   name: 'Example Payments, Inc.',
-//   shortName: 'Example Payments',
-//   url: 'https://example-payments.com',
-//   buyerTermsUrl: 'https://example-payments.com/legal/checkout-buyer-terms',
-//   privacyUrl: 'https://example-payments.com/legal/privacy-policy',
-//   since: 'September 2026',
-// };
+// Polar is the merchant of record; set this to null to fall back to generic wording.
 export type PaymentProvider = {
   name: string;
   shortName: string;
   url: string;
   buyerTermsUrl: string;
   privacyUrl: string;
-  since: string;
+  since?: string;
 };
 
 export const paymentProvider: PaymentProvider | null = {
@@ -28,5 +19,4 @@ export const paymentProvider: PaymentProvider | null = {
   url: 'https://polar.sh',
   buyerTermsUrl: 'https://polar.sh/legal/checkout-buyer-terms',
   privacyUrl: 'https://polar.sh/legal/privacy-policy',
-  since: 'September 2026',
 };

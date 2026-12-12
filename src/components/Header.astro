@@ -1,14 +1,16 @@
 ---
 // Extends Starlight's default Header with MCP Warp's top-level marketing
-// navigation (Docs / Pricing / Blog / Community / About / GitHub / Sign in), while
-// reusing Starlight's own Search and SiteTitle internals unmodified, and
-// our own dark-by-default ThemeSelect override (see ThemeSelect.astro).
+// navigation (Docs / Pricing / Download once the desktop app ships / Blog /
+// Community / About / GitHub / Sign in), while reusing Starlight's own Search
+// and SiteTitle internals unmodified, and our own dark-by-default ThemeSelect
+// override (see ThemeSelect.astro).
 import config from 'virtual:starlight/user-config';
 
 import Search from 'virtual:starlight/components/Search';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import { Icon } from '@astrojs/starlight/components';
+import { showDownloadPage } from '../data/desktopDownloads';
 
 const shouldRenderSearch =
 	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
@@ -16,6 +18,7 @@ const shouldRenderSearch =
 const navLinks = [
 	{ label: 'Documentation', href: '/docs/' },
 	{ label: 'Pricing', href: '/pricing/' },
+	...(showDownloadPage ? [{ label: 'Download', href: '/download/' }] : []),
 	{ label: 'Blog', href: '/blog/' },
 	{ label: 'Community', href: 'https://forum.mcpwarp.io/', external: true },
 	{ label: 'About', href: '/about/' },

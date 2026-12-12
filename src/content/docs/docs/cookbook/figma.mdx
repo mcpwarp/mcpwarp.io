@@ -1,0 +1,29 @@
+---
+title: Control Figma from claude.ai and ChatGPT with Talk to Figma MCP
+description: Expose grab's cursor-talk-to-figma-mcp server through MCP Warp so claude.ai, ChatGPT and the Claude phone app can read and edit Figma designs.
+---
+
+**Ask claude.ai or ChatGPT to rewrite the copy in a Figma frame: grab's cursor-talk-to-figma-mcp, run by MCP Warp, reads the open document, lists the text nodes in a frame and replaces many of them in one call.**
+
+[grab/cursor-talk-to-figma-mcp](https://github.com/grab/cursor-talk-to-figma-mcp) has 50+ tools and, despite the name, isn't tied to Cursor. Its Figma plugin and MCP server meet on a shared channel of a local WebSocket relay.
+
+:::note[Not yet validated]
+This recipe follows the project's README and hasn't been tested end to end yet.
+:::
+
+## What you need
+
+- Figma, with a file open.
+- The Talk to Figma relay and Figma plugin from [grab/cursor-talk-to-figma-mcp](https://github.com/grab/cursor-talk-to-figma-mcp). The relay runs with [Bun](https://bun.sh/).
+- The MCP server, `cursor-talk-to-figma-mcp` on npm.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## Set it up
+
+1. Start the relay (port 3055) and run the Talk to Figma plugin in your Figma file, as the [README](https://github.com/grab/cursor-talk-to-figma-mcp) describes. Note the channel ID the plugin shows.
+2. In MCP Warp, click **Add server**, then **From a package**. In **Package**, type `cursor-talk-to-figma-mcp` and check that **Where it's from** says **npm (JavaScript)**.
+3. Tick **I trust this package**, set **Name** to `figma`, and click **Add server**.
+4. When the row shows **Online**, copy its public address with **Copy**, and add it as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+5. In your chat, ask the assistant to join the channel ID from step 1 before anything else.
+
+The README runs this server with Bun, and it isn't confirmed yet that it runs under the app's Node.js. If it doesn't start, run `bunx cursor-talk-to-figma-mcp@latest` with the CLI instead, as in [Expose a stdio server](/docs/how-to/expose-a-stdio-server/). {/* TODO verify: that cursor-talk-to-figma-mcp runs under Node.js, not only under Bun. */}

@@ -1,0 +1,30 @@
+---
+title: Control the Unity Editor from claude.ai and ChatGPT with MCP for Unity
+description: Expose Coplay's MCP for Unity server (PyPI mcpforunityserver) through MCP Warp so claude.ai, ChatGPT and the Claude phone app can edit Unity scenes.
+---
+
+**Coplay's MCP for Unity lets claude.ai and ChatGPT create GameObjects, edit C# scripts and run tests in the Unity Editor, with MCP Warp running its Python server.**
+
+[CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) offers about 50 tools. It's a Coplay project, not a Unity Technologies one.
+
+:::caution[Not yet validated]
+The package and program on this page, `uvx --from mcpforunityserver mcp-for-unity`, are unconfirmed; `uvx mcpforunityserver` is another possibility. In that case you could leave **Program to run** empty, and the app picks the package's only program or the one named like the package; which programs `mcpforunityserver` provides isn't confirmed. Check them against the config written by **Configure All Detected Clients** in the MCP for Unity window. This recipe follows the project's README and hasn't been tested end to end yet.
+:::
+
+{/* TODO verify: the exact uvx command, args and env the MCP for Unity window writes for Claude Desktop. The steps below assume `uvx --from mcpforunityserver mcp-for-unity` with no args or env. */}
+
+## What you need
+
+- Unity 2021.3 LTS through 6.x.
+- The MCP for Unity package in your Unity project, and its server, `mcpforunityserver` on PyPI.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## Set it up
+
+1. In Unity's Package Manager, choose **Add from git URL** and add MCP for Unity, as the [unity-mcp README](https://github.com/CoplayDev/unity-mcp) describes. Then open **Window → MCP for Unity**.
+2. In MCP Warp, click **Add server**, then **From a package**. In **Package**, type `mcpforunityserver` and check that **Where it's from** says **PyPI (Python)**.
+3. Open **More options** and set **Program to run** to `mcp-for-unity`.
+4. Tick **I trust this package**, set **Name** to `unity`, and click **Add server**.
+5. When the row shows **Online**, copy its public address with **Copy**, and add it as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+
+Keep the Editor open with your project loaded while you use it.

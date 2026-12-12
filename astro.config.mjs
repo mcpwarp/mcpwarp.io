@@ -83,6 +83,31 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Desktop app',
+          items: [
+            { label: 'Overview', link: '/docs/desktop/' },
+            { label: 'Sign in', link: '/docs/desktop/sign-in/' },
+            { label: 'Add a server', link: '/docs/desktop/add-a-server/' },
+            { label: 'Settings and tray', link: '/docs/desktop/settings/' },
+            { label: 'Troubleshooting', link: '/docs/desktop/troubleshooting/' },
+          ],
+        },
+        {
+          label: 'Cookbook',
+          items: [
+            { label: 'Overview', link: '/docs/cookbook/' },
+            { label: 'Blender', link: '/docs/cookbook/blender/' },
+            { label: 'Ableton Live', link: '/docs/cookbook/ableton-live/' },
+            { label: 'FreeCAD', link: '/docs/cookbook/freecad/' },
+            { label: 'QGIS', link: '/docs/cookbook/qgis/' },
+            { label: 'Unity (Coplay)', link: '/docs/cookbook/unity-coplay/' },
+            { label: 'Unity (IvanMurzak)', link: '/docs/cookbook/unity-ivanmurzak/' },
+            { label: 'Figma', link: '/docs/cookbook/figma/' },
+            { label: 'KiCad', link: '/docs/cookbook/kicad/' },
+            { label: 'Rhino', link: '/docs/cookbook/rhino/' },
+          ],
+        },
+        {
           label: 'Concepts',
           items: [
             { label: 'What is MCP', link: '/docs/concepts/what-is-mcp/' },

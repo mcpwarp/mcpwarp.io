@@ -88,7 +88,7 @@ MCP Warp isn't certified by Anthropic or OpenAI; it's built to work with Claude 
 
 ## Plans
 
-Free is 100 requests a month and 1 server. Every HTTP request a client makes to your URL counts, and one chat with a few tool calls makes several, so Free is for trying it out. Plus is $5 a month with unlimited requests and 1 server. Pro is $10 a month with unlimited requests and servers. Details are on [Pricing](/pricing/) and in [Limits and quotas](/docs/reference/limits-and-quotas/).
+Free is 100 requests a month and 1 server. Every HTTP request a client makes to your URL counts, and one chat with a few tool calls makes several, so Free is for trying it out. Plus is $3 a month with unlimited requests and 1 server. Pro is $5 a month with unlimited requests and servers. Details are on [Pricing](/pricing/) and in [Limits and quotas](/docs/reference/limits-and-quotas/).
 
 ## Next steps
 

@@ -11,6 +11,8 @@ Sign in at [https://web.mcpwarp.io](https://web.mcpwarp.io) to create your accou
 
 MCP Warp is a single static binary, `mcpwarp`. No Node, no npm.
 
+MCP Warp runs as the [Desktop app](/download/) ([docs](/docs/desktop/)) or as the `mcpwarp` CLI; this page covers the CLI.
+
 ### Homebrew (macOS/Linux)
 
 ```sh
@@ -19,7 +21,7 @@ brew trust --tap mcpwarp/tap   # required once, on Homebrew 6+
 brew install --cask mcpwarp
 ```
 
-Upgrade with `brew upgrade --cask mcpwarp`.
+Upgrade with `brew update && brew upgrade --cask mcpwarp`.
 
 ### Scoop (Windows)
 
@@ -28,7 +30,7 @@ scoop bucket add mcpwarp https://github.com/mcpwarp/scoop-bucket
 scoop install mcpwarp
 ```
 
-Upgrade with `scoop update mcpwarp`.
+Upgrade with `scoop update; scoop update mcpwarp`.
 
 ### Linux packages
 
@@ -43,7 +45,7 @@ sudo apt install ./mcpwarp_*.deb
 **Fedora/RHEL**
 
 ```sh
-sudo dnf install ./mcpwarp_*.rpm
+sudo dnf install ./mcpwarp-*.rpm
 ```
 
 **Alpine**
@@ -55,12 +57,6 @@ sudo apk add --allow-untrusted mcpwarp_*.apk
 ### Manual install
 
 Download the tar.gz (macOS/Linux) or zip (Windows) for your platform from the [latest release](https://github.com/mcpwarp/cli/releases/latest), and verify against `checksums.txt` (sha256).
-
-macOS binaries are unsigned outside the cask, so remove the quarantine flag once after extracting:
-
-```sh
-xattr -d com.apple.quarantine ./mcpwarp
-```
 
 ## Log in
 
@@ -119,11 +115,16 @@ NAME     KIND   URL
 notes    http   https://notes-anatoly.tunnel.mcpwarp.io/mcp
 ```
 
+The public URL always ends in `/mcp`. That's the only path mcpwarp forwards; any other path returns `404`.
+
 On a TTY it looks like this:
 
+<!-- SCREENSHOT: stale (shows v0.2.4). Recapture `mcpwarp up` v0.3.0 TUI with one stdio and one http server both `active`, log pane open with the stdio server's startup output; header `mcpwarp up  <STATE>  session=…  latency=Nms  streams=N  bytes=N`; footer `q quit  ? help  ↑↓/jk select  l logs  c copy URL  r restart  d disable  e enable`. -->
 ![The mcpwarp up TUI showing a stdio server and an http server both active with public URLs, and the log pane open with the stdio server's startup output.](../../../assets/screenshots/tui-up-logs.png)
 
 On first `up`, you may see a `USERNAME_REQUIRED` error — sign in once at [web.mcpwarp.io](https://web.mcpwarp.io) to pick a username, then rerun `mcpwarp up`.
+
+Run each server name from one machine at a time. If you start `mcpwarp up` with the same server name on a second machine, the URL moves to the newer one (a take-over), and the first machine shows that server as `taken_over`.
 
 ## Headless and CI
 

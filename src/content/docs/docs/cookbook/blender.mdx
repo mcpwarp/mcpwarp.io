@@ -1,0 +1,28 @@
+---
+title: Control Blender from claude.ai and ChatGPT with blender-mcp
+description: Expose the blender-mcp server (PyPI mcp-for-blender) through MCP Warp so claude.ai, ChatGPT and the Claude phone app can build Blender scenes.
+---
+
+**Blender becomes a tool claude.ai and ChatGPT can drive: MCP Warp exposes the blender-mcp server, which summarizes your scene, screenshots the viewport and runs Python inside Blender.**
+
+[ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp) has 9 tools, enough to build a low poly scene from one prompt.
+
+:::note[Not yet validated]
+This recipe follows the project's README and hasn't been tested end to end yet.
+:::
+
+## What you need
+
+- Blender 3.0 or later, on macOS, Windows or Linux.
+- The blender-mcp add-on ([`addon.py`](https://github.com/ahujasid/blender-mcp/blob/main/addon.py)) and its MCP server, `mcp-for-blender` on PyPI.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## Set it up
+
+1. Install `addon.py` in Blender, enable **Interface: MCP for Blender**, then in the 3D View sidebar (**N**) open the **MCP for Blender** tab and click **Connect to Claude**. The [blender-mcp README](https://github.com/ahujasid/blender-mcp) has the details.
+2. In MCP Warp, click **Add server**, then **From a package**, and paste `uvx mcp-for-blender` into **Package**. Telemetry is on by default; under **Settings**, click **+ Add setting** for `DISABLE_TELEMETRY` = `true` to turn it off, or `BLENDER_MCP_SAFE_MODE` = `1` to check scripts before running them and block file, process and network access.
+3. Tick **I trust this package**, set **Name** to `blender`, and click **Add server**.
+4. When the row shows **Online**, copy its public address with **Copy**.
+5. Add that address as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+
+Keep Blender open with the add-on connected while you use it. It uses port 9876, like QGIS MCP, so don't run both at once. Save your work first: the assistant can run any Python in Blender.

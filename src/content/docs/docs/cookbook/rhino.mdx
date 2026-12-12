@@ -1,0 +1,33 @@
+---
+title: Control Rhino and Grasshopper from claude.ai and ChatGPT with RhinoMCP
+description: Expose the rhinomcp server through MCP Warp so claude.ai, ChatGPT and the Claude phone app can model in Rhino 8 and build Grasshopper graphs.
+---
+
+**Through MCP Warp, claude.ai and ChatGPT can drive Rhino 8 with RhinoMCP: create geometry, work with layers and Grasshopper, capture the viewport and run RhinoScript Python code.**
+
+[jingcheng-chen/rhinomcp](https://github.com/jingcheng-chen/rhinomcp) installs from Rhino's Package Manager, and its plugin starts a local bridge when you type `mcpstart`.
+
+:::note[Not yet validated]
+This recipe follows the project's README and hasn't been tested end to end yet.
+:::
+
+## What you need
+
+- Rhino 8 on Windows or macOS. Rhino 7 isn't supported.
+- The RhinoMCP plugin and its MCP server, `rhinomcp` on PyPI.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## Set it up
+
+1. In Rhino, open **Tools → Package Manager**, install `rhinomcp`, restart Rhino, then type `mcpstart` in the command line. The [rhinomcp README](https://github.com/jingcheng-chen/rhinomcp) has the details.
+2. In MCP Warp, click **Add server**, then **From a package**, and paste the README's config block into **Package**:
+
+   ```json
+   {"mcpServers":{"rhino":{"command":"uvx","args":["rhinomcp@latest"],"env":{"RHINO_MCP_HOST":"127.0.0.1"}}}}
+   ```
+
+3. Under **Settings**, click **+ Add setting** and add `RHINO_MCP_HOST` = `127.0.0.1`.
+4. Tick **I trust this package**, set **Name** to `rhino`, and click **Add server**.
+5. When the row shows **Online**, copy its public address with **Copy**, and add it as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+
+Keep the plugin's bridge on `127.0.0.1`: it has no authentication. MCP Warp publishes only the MCP server, behind OAuth. Save your work first, since the code tools run anything.

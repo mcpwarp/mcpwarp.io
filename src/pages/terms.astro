@@ -6,14 +6,15 @@ import PaymentProvider from '../components/PaymentProvider.astro';
 <Marketing title="Terms" description="MCP Warp terms of service.">
   <section class="legal">
     <h1>Terms of Service</h1>
-    <p class="effective-date"><strong>Effective date:</strong> October 8, 2026</p>
+    <p class="effective-date"><strong>Effective date:</strong> December 12, 2026</p>
 
     <div class="callout">
       <p><strong>The short version.</strong> This summary is for convenience only — the full Terms below are what applies.</p>
       <ul>
         <li>MCP Warp gives your local MCP servers a public, OAuth-protected URL. You're responsible for what your servers expose and for the account you keep it under.</li>
-        <li>There's a <strong>Free</strong> plan (100 requests/month, 1 server) and paid <strong>Plus</strong> ($5/month) and <strong>Pro</strong> ($10/month) plans. Usage resets at the start of every UTC month.</li>
-        <li>Paid plans are billed through our payment provider, which acts as merchant of record. Cancel anytime from Settings &gt; Billing via the billing portal, or by emailing <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a> — access continues until the end of the period you've paid for. There's a <strong>14-day money-back guarantee</strong> on your first payment.</li>
+        <li>Be respectful on the forum. You own your posts; we may moderate content that breaks the rules.</li>
+        <li>There's a <strong>Free</strong> plan (100 requests/month, 1 server) and paid <strong>Plus</strong> ($3/month or $30/year) and <strong>Pro</strong> ($5/month or $50/year) plans. Usage resets at the start of every UTC month.</li>
+        <li>Paid plans renew monthly or yearly and you can <strong>cancel anytime</strong> — access lasts until the end of the period you've paid for, with no automatic refund for unused time. There's a <strong>14-day money-back guarantee</strong> on your first payment. Payments are handled by a third-party payment provider; refunds are issued per the Payments section below.</li>
         <li>The tunnel relays your MCP traffic. Automated monitoring inspects it to detect abuse and illegal activity; beyond a short-lived processing queue, request and response bodies are stored, and can be viewed by a person, only for accounts flagged for review.</li>
         <li>The Service is provided <strong>"as is"</strong>, best-effort, with no uptime guarantee.</li>
         <li>Our liability is limited: at most, what you paid us in the last 12 months.</li>
@@ -38,6 +39,7 @@ import PaymentProvider from '../components/PaymentProvider.astro';
     <p>MCP Warp is a tunnel service for the Model Context Protocol (MCP). The Service includes:</p>
     <ul>
       <li>The mcpwarp.io website (documentation and blog)</li>
+      <li>The community forum at forum.mcpwarp.io</li>
       <li>The <code>mcpwarp</code> CLI, a Go binary distributed via Homebrew, Scoop, Linux packages, and GitHub</li>
       <li>The dashboard at <a href="https://web.mcpwarp.io">web.mcpwarp.io</a>, where you manage servers, tokens, and billing</li>
       <li>
@@ -52,6 +54,7 @@ import PaymentProvider from '../components/PaymentProvider.astro';
     <ul>
       <li>Accounts are managed through our self-hosted Keycloak identity provider.</li>
       <li>You must be at least <strong>13 years old</strong> to create an account.</li>
+      <li>You may create one account per person.</li>
       <li>Access to your servers is owner-only: there is no sharing and no anonymous access.</li>
       <li>You are responsible for keeping your account credentials and any personal access tokens (<code>mcpwarp_pat_...</code>) secure, and for all activity under your account.</li>
       <li>You must provide accurate information when creating your account and choosing your username, which forms part of every tunnel URL you're assigned.</li>
@@ -78,7 +81,63 @@ import PaymentProvider from '../components/PaymentProvider.astro';
       <li>Observe fair use of the Pro plan's unlimited-server allowance — see "Subscription Tiers" below.</li>
     </ul>
 
-    <h2 id="fair-use-and-abuse-monitoring">5. Fair Use and Abuse Monitoring</h2>
+    <h2>5. Community Forum (forum.mcpwarp.io)</h2>
+    <p>
+      We operate a community forum powered by <a href="https://www.discourse.org">Discourse</a>,
+      self-hosted on MCP Warp infrastructure. The following additional terms apply when you use
+      the forum.
+    </p>
+
+    <h3>Account Registration</h3>
+    <ul>
+      <li>Forum accounts are managed through our self-hosted Keycloak identity provider. You may sign in with Google or GitHub.</li>
+      <li>You may create one account per person. Creating multiple accounts to evade moderation or manipulate discussions is prohibited.</li>
+      <li>You must be at least <strong>13 years old</strong> to create a forum account.</li>
+      <li>You are responsible for keeping your account credentials secure.</li>
+    </ul>
+
+    <h3>Acceptable Use</h3>
+    <p>When using the forum, you agree <strong>not</strong> to:</p>
+    <ul>
+      <li><strong>Spam</strong> — post unsolicited promotions, advertisements, or repetitive content</li>
+      <li><strong>Harass</strong> — target, threaten, bully, or intimidate other users</li>
+      <li><strong>Post illegal content</strong> — share anything that violates applicable laws</li>
+      <li><strong>Impersonate</strong> — pretend to be another person or entity</li>
+      <li><strong>Dox</strong> — publish private information about others without consent</li>
+      <li><strong>Evade bans</strong> — create new accounts after being suspended or banned</li>
+      <li><strong>Disrupt</strong> — intentionally interfere with the forum's operation or other users' experience</li>
+    </ul>
+
+    <h3>User-Generated Content</h3>
+    <ul>
+      <li>You retain ownership of the content you post on the forum.</li>
+      <li>By posting, you grant MCP Warp a <strong>non-exclusive, royalty-free license</strong> to display, distribute, and archive your content as part of forum operations.</li>
+      <li>This license ends when you delete your content, except where your posts have been quoted or referenced by others, or exist in system backups.</li>
+      <li>We do not claim ownership of your posts, nor do we sell user content.</li>
+    </ul>
+
+    <h3>Moderation</h3>
+    <ul>
+      <li>Moderators and administrators may <strong>edit, move, close, or delete</strong> posts or topics that violate these Terms or disrupt the community.</li>
+      <li>Moderators may <strong>view IP addresses</strong> associated with posts for anti-abuse purposes.</li>
+      <li>Users may be <strong>warned, temporarily suspended, or permanently banned</strong> for violations.</li>
+      <li>If you believe a moderation action was taken in error, you may appeal by contacting <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>.</li>
+    </ul>
+
+    <h3>Direct Messages</h3>
+    <ul>
+      <li>Direct messages on the forum are private between participants. However, administrators may access direct messages when investigating reported abuse or violations of these Terms.</li>
+      <li>Do not use direct messages for spam, harassment, or other prohibited conduct.</li>
+    </ul>
+
+    <h3>Account Termination</h3>
+    <ul>
+      <li>You may delete your account at any time through your forum profile settings.</li>
+      <li>We may suspend or delete accounts that violate these Terms.</li>
+      <li>When an account is deleted, posts are <strong>anonymized</strong> (author attribution removed) but post content is retained to preserve discussion continuity.</li>
+    </ul>
+
+    <h2 id="fair-use-and-abuse-monitoring">6. Fair Use and Abuse Monitoring</h2>
     <p>
       MCP Warp is a tunnel for MCP traffic. Abuse includes:
     </p>
@@ -100,13 +159,17 @@ import PaymentProvider from '../components/PaymentProvider.astro';
       Termination" below. See the <a href="/privacy/#traffic-monitoring">Privacy Policy</a> for
       what the monitoring collects and how long it is kept.
     </p>
+    <p>
+      We reserve the right to impose rate limits, connection limits, or other usage restrictions
+      to ensure fair access for all users.
+    </p>
 
-    <h2>6. Subscription Tiers</h2>
+    <h2>7. Subscription Tiers</h2>
     <p>The Service currently offers three tiers:</p>
     <ul>
       <li><strong>Free:</strong> 100 requests/month, 1 server. No payment required.</li>
-      <li><strong>Plus:</strong> unlimited requests, 1 server, for a recurring fee of $5/month.</li>
-      <li><strong>Pro:</strong> unlimited requests, unlimited servers (subject to fair use), for a recurring fee of $10/month.</li>
+      <li><strong>Plus:</strong> unlimited requests, 1 server, for a recurring fee of $3/month or $30/year.</li>
+      <li><strong>Pro:</strong> unlimited requests, unlimited servers (subject to fair use), for a recurring fee of $5/month or $50/year.</li>
     </ul>
     <p>
       The quota month is the UTC calendar month. Requests over your plan's quota receive an HTTP
@@ -115,28 +178,44 @@ import PaymentProvider from '../components/PaymentProvider.astro';
       Changes to paid tier pricing will not apply to a period you've already paid for.
     </p>
 
-    <h2 id="payments-refunds-and-cancellation">7. Payments, Refunds, and Cancellation</h2>
-    <p>Plus and Pro are billed as recurring monthly subscriptions. The following terms apply to all paid subscriptions.</p>
-    <PaymentProvider />
+    <h2 id="payments-refunds-and-cancellation">8. Payments, Refunds, and Cancellation</h2>
+    <p>Paid tiers (Plus and Pro) are billed as recurring subscriptions. The following terms apply to all paid subscriptions.</p>
     <ul>
       <li>
+        <strong>Who you are buying from.</strong> Payments for paid tiers are handled by a
+        third-party payment provider (the "Payment Provider"). Where the Payment Provider acts as
+        merchant of record, it is the seller of record for your purchase: it handles billing,
+        collects and remits applicable taxes, and issues refunds, and its own buyer terms and
+        refund policy apply to your purchase in addition to these Terms. Where we are the seller
+        of record, these Terms alone govern the sale. If there is a conflict between the Payment
+        Provider's buyer terms and these Terms, the Payment Provider's terms govern the payment
+        transaction itself — billing, taxes, invoicing, and the mechanics of refunds — and these
+        Terms govern everything else, including your use of the Service, your subscription's
+        features, and any refund promise we make that is more generous than the Payment
+        Provider's policy (which we will honor even if we must pay it ourselves).
+        <PaymentProvider />
+      </li>
+      <li>
+        <strong>Billing period and renewal.</strong> Paid tiers are sold as monthly or yearly
+        subscription periods. Where your payment method supports recurring charges, your
+        subscription renews automatically at the end of each period until cancelled, and each
+        renewal is charged to the payment method on file. To avoid the next charge, cancel before
+        your renewal date.
+      </li>
+      <li>
         <strong>Upgrading.</strong> From the dashboard, go to Settings &gt; Billing and choose
-        "Upgrade to Plus" or "Upgrade to Pro." This opens our payment provider's hosted checkout.
+        "Upgrade to Plus" or "Upgrade to Pro." This opens the Payment Provider's hosted checkout.
         Your new plan applies as soon as checkout completes.
       </li>
       <li>
-        <strong>Billing period and renewal.</strong> Paid plans are sold as monthly subscription
-        periods and renew automatically at the end of each period until cancelled, charged to the
-        payment method on file with our payment provider.
-      </li>
-      <li>
-        <strong>Cancelling.</strong> There is no in-app cancel. From Settings &gt; Billing, choose
-        "Manage billing" to open the billing portal in a new tab, where you can cancel, switch
-        plans, update your payment method, and download invoices — or cancel by emailing
-        <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>. When you cancel, your
-        paid access <strong>continues until the end of the period you've already paid for</strong>,
-        then your account returns to Free. We do not provide automatic partial refunds for the
-        unused part of a billing period.
+        <strong>Cancelling.</strong> You may cancel a paid subscription at any time — through the
+        dashboard (Settings &gt; Billing, then "Cancel subscription", which opens the billing
+        portal provided by the Payment Provider, where you can also switch plans, update your
+        payment method, and download invoices), or by emailing
+        <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>. When you cancel, your paid
+        access <strong>continues until the end of the period you have already paid for</strong>
+        and is not renewed after that; your account then returns to Free. We do <strong>not</strong>
+        provide automatic partial refunds for the unused part of a billing period.
       </li>
       <li>
         <strong>Downgrading.</strong> If you switch to a lower tier (or your subscription lapses
@@ -145,56 +224,59 @@ import PaymentProvider from '../components/PaymentProvider.astro';
         100-requests-per-month cap applies starting from your next request.
       </li>
       <li>
-        <strong>Failed payments and chargebacks.</strong> If a payment fails, is reversed, or is
-        charged back, we may suspend or downgrade your paid access until the amount due is
-        settled. If you believe a charge is wrong, contact
-        <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a> first; we will normally resolve
-        it faster than a dispute with your bank.
-      </li>
-      <li>
-        <strong>14-day money-back guarantee.</strong> If you're not satisfied with your
+        <strong>14-day money-back guarantee.</strong> If you are not satisfied with your
         <strong>first</strong> payment for a paid subscription, you may request a full refund
         within <strong>14 days</strong> of that purchase by emailing
-        <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>. This guarantee applies to a
-        first-time subscription purchase and does not apply to renewals.
+        <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>. This voluntary guarantee
+        applies to a first-time subscription purchase and does not apply to subsequent renewals.
+        Refunds are issued via the Payment Provider, where a Payment Provider is in place.
       </li>
       <li>
         <strong>Statutory rights unaffected.</strong> Nothing in this section limits any refund or
-        cancellation rights you may have under applicable law. Consumers in the EU, EEA, and UK
-        generally have a 14-day statutory right of withdrawal on digital purchases, in addition to
-        the guarantee above.
+        cancellation rights you may have under applicable law. In particular, consumers in the EU,
+        EEA, and UK generally have a <strong>14-day right of withdrawal</strong> on digital
+        purchases (which may no longer apply once a digital service has been fully performed, or
+        where you have agreed that it begins immediately). Where these statutory rights apply,
+        they are in addition to the guarantee above.
       </li>
       <li>
-        <strong>How refunds are issued.</strong> Refunds are processed by our payment provider
-        under its own refund policy and returned to the original payment method where possible.
+        <strong>How refunds are issued.</strong> Approved refunds are returned to the original
+        payment method where possible. Where a Payment Provider is in place and is the merchant of
+        record, it processes the refund under its own refund policy. Refunds may take several days
+        to appear depending on your bank.
+      </li>
+      <li>
+        <strong>Failed payments and chargebacks.</strong> If a payment fails, is reversed, or is
+        charged back, we may suspend or downgrade your paid access until the amount due is
+        settled. If you believe a charge is wrong, contact
+        <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a> first — we will normally
+        resolve it faster than a dispute with your bank.
       </li>
       <li>
         <strong>Changes to payment providers.</strong> We may add, replace, or stop using a
-        payment provider. If a change requires you to re-authorize a subscription, we will notify
-        active paid users by email. A change of provider does not shorten a period you've already
-        paid for.
+        Payment Provider. If a change requires you to re-authorize a subscription or re-enter
+        payment details, we will notify active paid users by email. A change of provider does not
+        shorten a period you have already paid for.
       </li>
     </ul>
     <p>See <a href="/docs/how-to/billing/">Manage your subscription</a> for a walkthrough of the billing flows described above.</p>
 
-    <h2>8. Service Availability</h2>
-    <p>
-      The Service is provided on a best-effort basis. We do not currently offer a service level
-      agreement (SLA) or uptime guarantee. We may perform maintenance or service changes that
-      result in temporary downtime, with or without advance notice. We are not liable for loss or
-      damage resulting from service interruptions, including lost connections or failed MCP
-      requests.
-    </p>
-
-    <h2>9. Suspension and Termination</h2>
+    <h2>9. Service Availability</h2>
     <ul>
-      <li>We may suspend or terminate your account if you violate these Terms, abuse the Service, or threaten its security or availability for other users.</li>
-      <li>We will make reasonable efforts to notify you before or at the time of suspension, except where immediate action is necessary for security reasons.</li>
-      <li>You may delete your account at any time by contacting <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>.</li>
+      <li>The Service is provided on a <strong>best-effort basis</strong>. We do not offer any service level agreement (SLA) or uptime guarantee at this time.</li>
+      <li>We may perform maintenance, updates, or service changes that result in temporary downtime, with or without advance notice. We also perform regular scheduled maintenance; the current schedule is published on our <a href="https://status.mcpwarp.io/">status page</a>.</li>
+      <li>We are not liable for any loss or damage resulting from service interruptions, including but not limited to lost connections, failed MCP requests, or unavailability of tunnels.</li>
+    </ul>
+
+    <h2>10. Suspension and Termination</h2>
+    <ul>
+      <li>We may suspend, restrict, or terminate your account if we reasonably believe you have violated these Terms, abused the Service, or engaged in activity that threatens the security or availability of the Service for other users. Our systems monitor for abuse automatically, and such action may be based on what they detect.</li>
+      <li>We will make reasonable efforts to notify you before or at the time of suspension, except where immediate action is necessary for security reasons. To protect the Service, we are not required to disclose the specific signals, evidence, or methods behind a decision.</li>
+      <li>You may delete your account at any time by contacting <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a> — see <a href="/delete-account/">Delete your account</a>. Account deletion removes your account data, server configuration, OAuth client registrations, personal access tokens, and subscription history, except records we are legally required to retain (for example for tax or accounting purposes).</li>
       <li>Upon termination, your tunnel URLs stop functioning immediately and all MCP client access is revoked.</li>
     </ul>
 
-    <h2>10. Data Processing</h2>
+    <h2>11. Data Processing</h2>
     <p>
       The tunnel relays MCP request and response bodies between your MCP client and your local
       server in real time. Our automated monitoring inspects this traffic to detect abuse; it
@@ -207,7 +289,7 @@ import PaymentProvider from '../components/PaymentProvider.astro';
       internet involves inherent risk.
     </p>
 
-    <h2>11. Intellectual Property</h2>
+    <h2>12. Intellectual Property</h2>
     <p>
       The <code>mcpwarp</code> CLI is open source under the MIT License; see
       <a href="https://github.com/mcpwarp/cli/blob/main/LICENSE">its repository</a>. The
@@ -215,17 +297,20 @@ import PaymentProvider from '../components/PaymentProvider.astro';
       belong to the operator.
     </p>
 
-    <h2>12. Third-Party Services</h2>
+    <h2>13. Third-Party Services</h2>
     <p>The Service integrates with or relies on third-party services including but not limited to:</p>
     <ul>
       <li>MCP client providers (for example Anthropic's Claude, OpenAI's ChatGPT) — these connect to your tunnel via OAuth. We facilitate the authentication flow but do not control how these providers process data once it reaches them.</li>
       <li>Cloudflare, for network edge TLS termination and DDoS protection.</li>
-      <li>Our payment provider, merchant of record for payments — see "Payments, Refunds, and Cancellation" above.</li>
-      <li>Brevo, for transactional email, such as emails about changes to your plan.</li>
+      <li><a href="https://www.discourse.org">Discourse</a> (self-hosted) for the community forum</li>
+      <li><a href="https://www.keycloak.org">Keycloak</a> (self-hosted) for forum authentication, dashboard authentication, and MCP-client OAuth</li>
+      <li>Backblaze B2, for storing files uploaded to the community forum.</li>
+      <li><strong>Payment Provider</strong> — payment processing; see "Payments, Refunds, and Cancellation" above.</li>
+      <li>Brevo, for transactional email, such as emails about changes to your plan, and for forum email notifications.</li>
     </ul>
     <p>We are not responsible for the availability, terms, or policies of these third-party services.</p>
 
-    <h2>13. Disclaimer and Limitation of Liability</h2>
+    <h2>14. Disclaimer and Limitation of Liability</h2>
     <p>
       The Service is provided <strong>"as is"</strong> and <strong>"as available"</strong>,
       without warranties of any kind, express or implied. We do not guarantee that the Service
@@ -235,24 +320,27 @@ import PaymentProvider from '../components/PaymentProvider.astro';
     <p>
       To the fullest extent permitted by law, we are not liable for indirect, incidental,
       special, consequential, or punitive damages arising from your use of the Service, including
-      service interruptions, failed connections, or the behavior of third-party MCP clients or
-      the local servers you choose to expose.
+      service interruptions, failed connections, the behavior of third-party MCP clients or the
+      local servers you choose to expose, or unauthorized access resulting from compromised
+      account credentials, personal access tokens, or OAuth tokens that you have shared or
+      failed to secure.
     </p>
     <p>
       Our total aggregate liability for any claim arising from the Service shall not exceed the
       amount you paid us in the <strong>twelve (12) months</strong> preceding the claim.
     </p>
 
-    <h2>14. Changes to Terms</h2>
+    <h2>15. Changes to Terms</h2>
     <p>
       We may update these Terms from time to time. Changes will be posted on this page with an
       updated effective date. For material changes that significantly affect your rights or
-      obligations, we will make reasonable efforts to notify active paid users by email at least
+      obligations (such as changes to subscription pricing or data handling), we will make
+      reasonable efforts to notify active users by email at least
       <strong>14 days</strong> before the changes take effect. Continued use of the Service after
       changes constitutes acceptance of the new Terms.
     </p>
 
-    <h2>15. Governing Law</h2>
+    <h2>16. Governing Law</h2>
     <p>
       These Terms are governed by the laws of the State of Israel, without regard to its
       conflict-of-law rules. Any dispute arising from these Terms or the Service that cannot be
@@ -262,7 +350,7 @@ import PaymentProvider from '../components/PaymentProvider.astro';
       courts and law.
     </p>
 
-    <h2>16. Contact</h2>
+    <h2>17. Contact</h2>
     <p>
       For questions about these Terms, contact us at
       <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>. The Service is operated by
@@ -292,6 +380,12 @@ import PaymentProvider from '../components/PaymentProvider.astro';
     margin-top: 2.5rem;
     margin-bottom: 0.75rem;
     font-size: 1.35rem;
+  }
+  .legal h3 {
+    color: var(--sl-color-white);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
   }
   .legal p,
   .legal li {

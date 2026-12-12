@@ -1,0 +1,33 @@
+---
+title: Control QGIS from claude.ai and ChatGPT with qgis_mcp
+description: Expose the qgis_mcp server through MCP Warp so claude.ai, ChatGPT and the Claude phone app can load layers, run processing and render maps in QGIS.
+---
+
+**The qgis_mcp server lets claude.ai and ChatGPT list the layers in a QGIS project, run processing algorithms and render the map, once MCP Warp runs it from your clone.**
+
+[jjsantos01/qgis_mcp](https://github.com/jjsantos01/qgis_mcp) is based on BlenderMCP: a plugin inside QGIS listens on a local port, and the server connects to it.
+
+:::note[Not yet validated]
+This recipe follows the project's README and hasn't been tested end to end yet.
+:::
+
+## What you need
+
+- QGIS 3.x.
+- A clone of [jjsantos01/qgis_mcp](https://github.com/jjsantos01/qgis_mcp), for the QGIS MCP plugin and the MCP server. The server isn't published as a package, so it runs from the clone with [uv](https://docs.astral.sh/uv/).
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## Set it up
+
+1. Copy the clone's `qgis_mcp_plugin` folder into your QGIS plugins folder, enable **QGIS MCP** in **Plugins → Installing and Managing Plugins**, then open **Plugins → QGIS MCP → QGIS MCP** and click **Start Server**. The [qgis_mcp README](https://github.com/jjsantos01/qgis_mcp) has the folder for each OS.
+2. In MCP Warp, click **Add server**, then **Custom command**. This card appears only in the app's developer mode (see [If the server isn't on npm or PyPI](/docs/how-to/expose-a-stdio-server/#if-the-server-isnt-on-npm-or-pypi)); without it, use the CLI with [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+3. In **Command**, paste the line below, with the absolute path to the folder you cloned into (if the path has spaces, wrap it in quotes):
+
+   ```sh
+   uv --directory /ABSOLUTE/PATH/TO/PARENT/REPO/FOLDER/qgis_mcp/src/qgis_mcp run qgis_mcp_server.py
+   ```
+
+4. Set **Name** to `qgis` and click **Add server**.
+5. When the row shows **Online**, copy its public address with **Copy**, and add it as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+
+Keep QGIS open with the plugin's server started. It uses port 9876, like Blender MCP, so don't run both at once.

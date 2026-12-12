@@ -91,7 +91,7 @@ As of 7 October 2026. Check each project's page for current terms.
 | [ngrok](https://ngrok.com/docs/using-ngrok-with/using-mcp) plus your own auth | Free tier and paid plans | No, ngrok gives you a hostname | Partly (Traffic Policy rules, no MCP OAuth) | Needs a bridge | Yes, one auto-assigned dev domain on Free |
 | Cloudflare Tunnel plus Access | Free | Yes, a domain on Cloudflare | You configure Access and an identity provider | Needs a bridge | Yes |
 | [mcptunnels](https://github.com/terragohan/mcptunnels) | Free | No, it uses its relay's hostname | Yes, by default | Yes | No, random URL, expires after 24h |
-| MCP Warp | Free (100 requests/month), then $5 or $10/month | No, URLs are under `tunnel.mcpwarp.io` | Yes, OAuth at the edge | Yes | Yes, named per server |
+| MCP Warp | Free (100 requests/month), then $3 or $5/month | No, URLs are under `tunnel.mcpwarp.io` | Yes, OAuth at the edge | Yes | Yes, named per server |
 | [Anthropic MCP tunnels](https://claude.com/docs/connectors/mcp-tunnels/overview) | Enterprise plan only, by request | No, Anthropic assigns one | No, OAuth on each server is yours | No, Streamable HTTP only | Yes |
 | [OpenAI Secure MCP Tunnel](https://github.com/openai/tunnel-client) | Open-source client; no cost stated | No | n/a | Yes | n/a, OpenAI products only |
 
@@ -150,7 +150,7 @@ MCP Warp isn't certified by Anthropic; it's built to work with Claude as a stand
 ## Things to know
 
 - **`mcpwarp up` runs in the foreground.** Close it, or let the laptop sleep, and the URL returns `503` until it reconnects.
-- **The Free plan is 100 requests a month and 1 server.** Every HTTP request a client makes to your URL counts, and a single chat with a few tool calls makes several. Plus ($5/month) and Pro ($10/month) remove the request cap. See [Limits and quotas](/docs/reference/limits-and-quotas/).
+- **The Free plan is 100 requests a month and 1 server.** Every HTTP request a client makes to your URL counts, and a single chat with a few tool calls makes several. Plus ($3/month) and Pro ($5/month) remove the request cap. See [Limits and quotas](/docs/reference/limits-and-quotas/).
 - **Only your account can use the URL.** The edge checks that the token belongs to the server's owner; a valid token from another account gets a `403`.
 
 ## FAQ

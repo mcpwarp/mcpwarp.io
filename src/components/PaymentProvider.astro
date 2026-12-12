@@ -31,30 +31,16 @@ const { context = 'terms' } = Astro.props;
     </p>
   )
 ) : (
-  <>
-    <p>
-      Payments for paid plans are processed by <strong>{paymentProvider.name}</strong> (<a
-        href={paymentProvider.url}>{paymentProvider.shortName}</a
-      >), which acts as the merchant of record for your purchase. {context === 'privacy' && (
-        <>{paymentProvider.shortName} is an independent controller of the payment data it collects. </>
-      )}{paymentProvider.shortName}'s <a
-        href={paymentProvider.buyerTermsUrl}>buyer terms</a
-      > and <a href={paymentProvider.privacyUrl}>privacy policy</a> apply to your purchase in addition
-      to {context === 'privacy' ? (
-        <>our <a href="/terms/">Terms</a> and this policy.</>
-      ) : (
-        <>these Terms.</>
-      )}
-    </p>
-    {context === 'terms' && (
-      <p>
-        As merchant of record, {paymentProvider.shortName} is the seller of record for your purchase:
-        it handles billing, collects and remits applicable taxes, and issues refunds. If {paymentProvider.shortName}'s
-        buyer terms conflict with these Terms, {paymentProvider.shortName}'s terms govern the payment
-        transaction itself (billing, taxes, invoicing, and the mechanics of refunds) and these Terms
-        govern everything else, including any refund promise we make that is more generous than {paymentProvider.shortName}'s
-        policy, which we will honor.
-      </p>
+  <p>
+    Payments for paid tiers are processed by <strong>{paymentProvider.name}</strong> (<a
+      href={paymentProvider.url}>{new URL(paymentProvider.url).hostname}</a
+    >), which acts as the merchant of record for your purchase. {paymentProvider.shortName}'s <a
+      href={paymentProvider.buyerTermsUrl}>buyer terms</a
+    > and <a href={paymentProvider.privacyUrl}>privacy policy</a> apply to your purchase in addition
+    to {context === 'privacy' ? (
+      <>our <a href="/terms/">Terms</a>.</>
+    ) : (
+      <>these Terms.</>
     )}
-  </>
+  </p>
 )}

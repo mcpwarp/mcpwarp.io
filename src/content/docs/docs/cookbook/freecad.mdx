@@ -1,0 +1,28 @@
+---
+title: Control FreeCAD from claude.ai and ChatGPT with freecad-mcp
+description: Expose the freecad-mcp server through MCP Warp so claude.ai, ChatGPT and the Claude phone app can model parts in FreeCAD.
+---
+
+**In FreeCAD, the freecad-mcp server lets an assistant create objects, screenshot the active view and run Python, and MCP Warp puts that within reach of claude.ai, ChatGPT and the Claude phone app.**
+
+[neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) has 17 tools and reaches FreeCAD through an RPC server that its add-on starts.
+
+:::note[Not yet validated]
+This recipe follows the project's README and hasn't been tested end to end yet.
+:::
+
+## What you need
+
+- FreeCAD on Windows, macOS or Linux.
+- The FreeCAD MCP add-on (the repository's `addon/FreeCADMCP` folder) and its MCP server, `freecad-mcp` on PyPI.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## Set it up
+
+1. Copy the `addon/FreeCADMCP` folder into FreeCAD's `Mod` folder, restart FreeCAD, select the **MCP Addon** workbench and click **Start RPC Server**. The [freecad-mcp README](https://github.com/neka-nat/freecad-mcp) has the folder for each OS.
+2. In MCP Warp, click **Add server**, then **From a package**, and paste `uvx freecad-mcp` into **Package**.
+3. Tick **I trust this package**, set **Name** to `freecad`, and click **Add server**.
+4. When the row shows **Online**, copy its public address with **Copy**.
+5. Add that address as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+
+Keep FreeCAD open with its RPC server running while you use it. To skip screenshots and save tokens, add `--only-text-feedback` in **Options for the server**.

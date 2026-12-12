@@ -1,0 +1,102 @@
+---
+import Marketing from '../layouts/Marketing.astro';
+import { paymentProvider } from '../data/paymentProvider';
+---
+
+<Marketing
+  title="Delete Your MCP Warp Account"
+  description="How to delete your MCP Warp account and its data by email. Applies to the web dashboard, the mcpwarp CLI, and the tunnel."
+>
+  <section class="legal">
+    <h1>Delete your MCP Warp account</h1>
+    <p>
+      This page explains how to delete the account you use with <strong>MCP Warp</strong> (the
+      web dashboard at web.mcpwarp.io, the <code>mcpwarp</code> CLI, and the MCP Warp tunnel). You
+      don't need to be signed in to read this page.
+    </p>
+
+    <h2>Delete your account by email</h2>
+    <p>
+      Email <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>
+      <strong>from the email address on the account</strong> and ask for deletion. We'll confirm
+      by replying to that address, then delete the account. We'll tell you if something still
+      needs cancelling.
+    </p>
+    <p>Deletion is <strong>irreversible</strong>.</p>
+
+    <h2>Before you delete: cancel your subscription</h2>
+    <p>
+      If you have a paid subscription, cancel it first from the dashboard's
+      <strong>Settings &gt; Billing</strong> page: choose <strong>Cancel subscription</strong>, which
+      opens the {paymentProvider ? `${paymentProvider.shortName} billing portal` : 'billing portal'}.
+    </p>
+
+    <h2>What is deleted</h2>
+    <ul>
+      <li>Your login (our Keycloak identity).</li>
+      <li>Your account data: email, username, and account identifier.</li>
+      <li>Your server configuration.</li>
+      <li>Your personal access tokens.</li>
+      <li>The OAuth client registrations that connected MCP clients to your servers.</li>
+      <li>Your subscription record, tier history, and monthly usage counters.</li>
+      <li>Traffic monitoring data held for your account, which our administrators delete by hand on a deletion request.</li>
+    </ul>
+
+    <h2>What is kept</h2>
+    <ul>
+      <li>Records we are legally required to retain for tax and accounting purposes (for example invoices), kept for the statutory period and then deleted.</li>
+      <li>{paymentProvider ? paymentProvider.shortName : 'Our payment provider'} keeps its own payment records under its privacy policy; we never hold your card details.</li>
+      <li>Database backups, which are kept for about 7 days, so deleted data can remain in them for up to that long.</li>
+      <li>Brevo, our email provider, keeps delivery logs under its own policy.</li>
+    </ul>
+    <p>
+      Your MCP servers and your CLI config on your own machine are not touched; MCP Warp never
+      stored them.
+    </p>
+
+    <p>
+      For the full picture of what we collect and how long we keep it, see the
+      <a href="/privacy/">Privacy Policy</a>. Questions:
+      <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>.
+    </p>
+  </section>
+</Marketing>
+
+<style>
+  .legal {
+    max-width: 72ch;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 4rem;
+    color: var(--sl-color-gray-3);
+  }
+  .legal h1 {
+    color: var(--sl-color-white);
+    font-size: 2.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .legal h2 {
+    color: var(--sl-color-white);
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.35rem;
+  }
+  .legal p,
+  .legal li {
+    line-height: 1.7;
+  }
+  .legal ul {
+    padding-left: 1.25rem;
+  }
+  .legal li {
+    margin-bottom: 0.5rem;
+  }
+  .legal a {
+    color: var(--sl-color-accent-high);
+  }
+  .legal a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .legal code {
+    font-size: 0.9em;
+  }
+</style>

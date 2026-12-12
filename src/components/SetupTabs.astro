@@ -1,0 +1,253 @@
+---
+// "Desktop app" / "CLI" switcher for the home page's setup steps. With
+// `enabled` false it renders only the heading and the default (CLI) slot,
+// with no switcher. Without JS both panels stay visible, stacked, each under
+// its own title. The choice is stored under Starlight's synced-tabs key for
+// syncKey="agent" with the same labels, so it carries over to and from the
+// how-to pages' <Tabs syncKey="agent">.
+import { Icon } from '@astrojs/starlight/components';
+
+interface Props {
+  enabled: boolean;
+}
+
+const { enabled } = Astro.props;
+---
+
+{
+  enabled ? (
+    <div class="setup-tabs" data-setup-tabs>
+      <div class="setup-head">
+        <slot name="heading" />
+        <div class="switch" role="tablist" aria-label="Set up with" data-active="0" hidden>
+          <span class="switch-thumb" aria-hidden="true" />
+          <button
+            type="button"
+            role="tab"
+            id="setup-tab-desktop"
+            aria-controls="setup-panel-desktop"
+            aria-selected="true"
+            tabindex="0"
+            data-label="Desktop app"
+          >
+            <Icon name="laptop" size="1.15em" />
+            <span>Desktop app</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="setup-tab-cli"
+            aria-controls="setup-panel-cli"
+            aria-selected="false"
+            tabindex="-1"
+            data-label="CLI"
+          >
+            <Icon name="seti:shell" size="1.15em" />
+            <span>CLI</span>
+          </button>
+        </div>
+      </div>
+      <section class="panel" id="setup-panel-desktop" aria-labelledby="setup-title-desktop">
+        <h3 class="panel-title" id="setup-title-desktop">Desktop app</h3>
+        <slot name="desktop" />
+      </section>
+      <section class="panel" id="setup-panel-cli" aria-labelledby="setup-title-cli">
+        <h3 class="panel-title" id="setup-title-cli">CLI</h3>
+        <slot />
+      </section>
+    </div>
+  ) : (
+    <>
+      <slot name="heading" />
+      <slot />
+    </>
+  )
+}
+
+{
+  enabled && (
+    <script is:inline>
+      (() => {
+        // Inline and synchronous, so a restored "CLI" choice never flashes
+        // the desktop panel first.
+        const root = document.querySelector('[data-setup-tabs]');
+        if (!root || root.dataset.ready) return;
+        root.dataset.ready = '';
+        const storageKey = 'starlight-synced-tabs__agent';
+        const tablist = root.querySelector('[role="tablist"]');
+        const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+        const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+
+        panels.forEach((panel, i) => {
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', tabs[i].id);
+          panel.tabIndex = 0;
+          panel.querySelector('.panel-title').hidden = true;
+        });
+
+        const select = (index, fromUser) => {
+          tabs.forEach((tab, i) => {
+            tab.setAttribute('aria-selected', String(i === index));
+            tab.tabIndex = i === index ? 0 : -1;
+            panels[i].hidden = i !== index;
+          });
+          tablist.dataset.active = String(index);
+          if (!fromUser) return;
+          root.dataset.animate = '';
+          tabs[index].focus();
+          try {
+            localStorage.setItem(storageKey, tabs[index].dataset.label);
+          } catch {}
+        };
+
+        let saved = null;
+        try {
+          saved = localStorage.getItem(storageKey);
+        } catch {}
+        const savedIndex = tabs.findIndex((tab) => tab.dataset.label === saved);
+        select(savedIndex === -1 ? 0 : savedIndex, false);
+        tablist.hidden = false;
+
+        tabs.forEach((tab, i) => {
+          tab.addEventListener('click', () => {
+            if (tab.getAttribute('aria-selected') !== 'true') select(i, true);
+          });
+          tab.addEventListener('keydown', (e) => {
+            const last = tabs.length - 1;
+            const next =
+              e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
+              : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+              : e.key === 'Home' ? 0
+              : e.key === 'End' ? last
+              : null;
+            if (next === null) return;
+            e.preventDefault();
+            select(next, true);
+          });
+        });
+      })();
+    </script>
+  )
+}
+
+<style>
+  .setup-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    padding: 0.25rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 9999px;
+    background-color: var(--sl-color-gray-6);
+  }
+  .switch[hidden] {
+    display: none;
+  }
+  .switch-thumb {
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: 0.25rem;
+    width: calc(50% - 0.25rem);
+    border-radius: 9999px;
+    background-color: var(--color-accent-400);
+    box-shadow: 0 8px 24px -10px var(--color-brand-glow);
+    transition: transform 220ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .switch[data-active='1'] .switch-thumb {
+    transform: translateX(100%);
+  }
+  .switch button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 9999px;
+    background: none;
+    color: var(--sl-color-gray-3);
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 220ms ease;
+  }
+  .switch button:hover {
+    color: var(--sl-color-white);
+  }
+  .switch button[aria-selected='true'] {
+    color: var(--color-gray-950);
+    cursor: default;
+  }
+  .switch button:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 3px;
+  }
+
+  .panel {
+    margin: 0;
+  }
+  .panel + .panel {
+    margin-top: 3rem;
+  }
+  .setup-tabs[data-ready] .panel + .panel {
+    margin-top: 0;
+  }
+  .panel-title {
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    color: var(--sl-color-white);
+  }
+  .setup-tabs[data-animate] .panel:not([hidden]) {
+    animation: panel-in 240ms ease-out;
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.375rem);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .switch {
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .switch button {
+      padding: 0 0.75rem;
+    }
+  }
+
+  @media (max-width: 22.5rem) {
+    .switch button {
+      padding: 0 0.5rem;
+    }
+    .switch button :global(svg) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch-thumb,
+    .switch button {
+      transition: none;
+    }
+    .setup-tabs[data-animate] .panel:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>

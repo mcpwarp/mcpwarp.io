@@ -1,0 +1,99 @@
+---
+title: Expose an HTTP server
+description: Configure mcpwarp to proxy an already-running Streamable HTTP MCP server.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+**If your MCP server already serves Streamable HTTP on a local port, add it to MCP Warp, in the Desktop app or the CLI, and it gets a public, OAuth-protected URL.**
+
+## Before you start
+
+- An MCP Warp account. Sign in once at [web.mcpwarp.io](https://web.mcpwarp.io) and choose a username.
+- For the CLI tab, the `mcpwarp` CLI installed and logged in ([Get started](/docs/get-started/)). For the Desktop app tab, [download the app](/download/) and sign in.
+- Your MCP server running on this computer.
+
+The legacy 2024-11-05 HTTP+SSE transport (a `GET /sse` endpoint plus `POST /messages`) is **not** supported. Your server needs to speak Streamable HTTP.
+
+## Add the server
+
+Pick how you run MCP Warp:
+
+<Tabs syncKey="agent">
+  <TabItem label="Desktop app">
+
+Use **Running on my computer** when you start the server yourself. The app only forwards it; it doesn't start or stop it.
+
+#### Forward a running server
+
+1. Start your server and note the port it prints, for example `3141`.
+2. Click **Add server**, then **Running on my computer**. If you have no servers yet, the window shows these choices right away.
+
+   ![The Desktop app's "Add a server" dialog with two cards: "Running on my computer" and "From a package".](../../../../assets/screenshots/desktop-add-server.png)
+
+3. In **Port or address**, type the port, `3141`, or an address, like `localhost:3141` or `http://localhost:3141/mcp`. The port is enough; mcpwarp adds the rest. A port on its own means this computer and shows as `127.0.0.1:3141`; a typed `localhost:…` stays as you typed it.
+4. Under the field the app shows where it will forward, like "mcpwarp will forward to http://localhost:3141/", with **Change path** next to it. If you gave no path, mcpwarp looks for the server at `/mcp`, then at `/`; it moves to `/` only if `/mcp` answered with something that isn't MCP. If your server uses another path, click **Change path** and fill in **Path** with the path your server uses.
+5. Click **Test connection**. When it reaches your server it says "Found it at" and the address it found, like `http://localhost:3141/`. If it finds nothing, **Add server** still saves the `/mcp` address.
+6. Check **Name**. The app suggests a name from the port, like `local-3141`. Keep it or change it; it becomes part of the public address. Use lowercase letters, numbers and hyphens.
+7. Click **Add server**.
+
+![The Desktop app's "Running on my computer" form: Port or address localhost:3141, "mcpwarp will forward to http://localhost:3141/" with a Change path link, the note "No path given, so mcpwarp looks for the server at /mcp, then at /.", Test connection with the result "Found it at http://localhost:3141/", the suggested Name local-3141-2, and Cancel and Add server in the footer.](../../../../assets/screenshots/desktop-running-on-my-computer.png)
+
+The server's row shows **Online** and the local address it forwards, pointing to its public address, like `https://local-3141-anatoly.tunnel.mcpwarp.io/mcp`, with **Copy** next to it. Your server has to stay running for the address to work.
+
+![The Desktop app's server list, 2 of 2 online: local-3141 Online, forwarding 127.0.0.1:3141/ to https://local-3141-example.tunnel.mcpwarp.io/mcp with a Copy button, and mcp-for-blender Online, from PyPI, with its public address.](../../../../assets/screenshots/desktop-servers-online.png)
+
+Only the `/mcp` path is forwarded on the public address; any other path returns `404`. Your server's own path can be anything: set it with **Change path**.
+
+To add the server to an AI app, click **?** next to its name. It opens "Add this server to an AI app" with tabs for **Claude**, **ChatGPT** and **Other**. The **Claude** tab says where to paste the address in Claude, shows the address with **Copy**, and notes that Claude asks you to sign in to mcpwarp the first time.
+
+![The "Add this server to an AI app" popover opened from the ? button on the local-3141 row, Claude tab selected: "In Claude, open Settings → Connectors → Add custom connector, and paste this address.", the address https://local-3141-example.tunnel.mcpwarp.io/mcp with a Copy button, "Claude asks you to sign in to mcpwarp the first time." and a Step-by-step guide link.](../../../../assets/screenshots/desktop-connect-popover.png)
+
+The **Logs** button on the row shows what the app did for that server, like "Resumed" and "Online at" with the public address.
+
+![The Logs drawer for local-3141 with Clear and Copy all buttons and two lines: "Resumed" and "Online at https://local-3141-example.tunnel.mcpwarp.io/mcp".](../../../../assets/screenshots/desktop-logs.png)
+
+If the server is published to npm or PyPI and you'd rather the app start it for you, add it with **From a package** instead (see [Expose a stdio server](/docs/how-to/expose-a-stdio-server/)), and under **More options** set **How it talks to mcpwarp** to **Web server (HTTP)**.
+
+  </TabItem>
+  <TabItem label="CLI">
+
+Use `"kind": "http"` when you already have a Streamable HTTP MCP server running locally and just want mcpwarp to proxy it.
+
+#### Add the server to your config
+
+```json title="~/.mcpwarp/config.json"
+{
+  "servers": [
+    { "name": "notes", "kind": "http", "url": "http://127.0.0.1:8765/mcp" }
+  ]
+}
+```
+
+- `url` — the local Streamable HTTP endpoint mcpwarp should proxy to.
+- `name` — must match `^[a-z0-9]([a-z0-9-]*[a-z0-9])?$`, 1–30 characters, and be unique in your config. It's also the public URL slug. Renaming a server mints a brand-new URL; the old one lingers offline in the dashboard until you delete it.
+
+#### Start it
+
+```sh
+mcpwarp status   # validate the config first
+mcpwarp up
+```
+
+```
+NAME   KIND   URL
+notes  http   https://notes-anatoly.tunnel.mcpwarp.io/mcp
+```
+
+mcpwarp proxies requests to your local server and streams the response back end to end, with backpressure.
+
+Only `/mcp` is forwarded on the public URL; any other path returns `404`. Your local `url` can use any path, but there's no way to expose a second path such as `/sse` or `/messages`.
+
+  </TabItem>
+</Tabs>
+
+## Connect your client
+
+Add the public URL as a custom connector in claude.ai, Claude Desktop or Claude Code ([Connect Claude](/docs/how-to/connect-claude/)), or in ChatGPT ([Connect ChatGPT](/docs/how-to/connect-chatgpt/)). Connectors you add on claude.ai also show up in the [Claude phone app](/docs/how-to/connect-claude/#claude-mobile-app).
+
+For ready-made recipes for Blender, Unity, Figma and other apps, see the [Cookbook](/docs/cookbook/).

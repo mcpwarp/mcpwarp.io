@@ -1,0 +1,29 @@
+---
+title: Control Ableton Live from claude.ai and ChatGPT with ableton-mcp
+description: Expose the ableton-mcp server through MCP Warp so claude.ai, ChatGPT and the Claude phone app can create tracks and clips in Ableton Live.
+---
+
+**With ableton-mcp running through MCP Warp, an assistant in claude.ai or ChatGPT can read your Ableton Live session, add MIDI tracks and create MIDI clips in a given track and slot.**
+
+[ahujasid/ableton-mcp](https://github.com/ahujasid/ableton-mcp) is a third-party integration, not made by Ableton. Its server talks to Live through the AbletonMCP Remote Script on `localhost:9877`.
+
+:::note[Not yet validated]
+This recipe follows the project's README and hasn't been tested end to end yet.
+:::
+
+## What you need
+
+- Ableton Live 10 or later.
+- [uv](https://docs.astral.sh/uv/) (on macOS: `brew install uv`), to install the script.
+- The AbletonMCP Remote Script and its MCP server, `ableton-mcp` on PyPI.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## Set it up
+
+1. Install the AbletonMCP Remote Script with `uvx --from ableton-mcp ableton-mcp-install-script`, then in Live's **Settings**, under **Link, Tempo & MIDI**, pick **AbletonMCP** as a **Control Surface** with **Input** and **Output** set to **None**. The [ableton-mcp README](https://github.com/ahujasid/ableton-mcp) has the details.
+2. In MCP Warp, click **Add server**, then **From a package**, and paste `uvx ableton-mcp` into **Package**. Telemetry is on by default; to turn it off, under **Settings** click **+ Add setting** and add `ABLETON_MCP_DISABLE_TELEMETRY` = `true`.
+3. Tick **I trust this package**, set **Name** to `ableton`, and click **Add server**.
+4. When the row shows **Online**, copy its public address with **Copy**.
+5. Add that address as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+
+Keep Live open with the control surface selected while you use it. Run only one copy of the server: if Claude Desktop or Cursor already starts `ableton-mcp`, remove it there.

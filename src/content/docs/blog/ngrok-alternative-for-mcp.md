@@ -28,7 +28,7 @@ As of 10 October 2026. Prices and limits change; check each vendor's page before
 | [ngrok](https://ngrok.com/docs/using-ngrok-with/using-mcp) | No. ngrok's MCP guide shows IP rules and API-key checks | Needs a bridge | Yes, one auto-assigned dev domain on Free | No | Account, agent, Traffic Policy, bridge for stdio | Free tier; Hobbyist $10/month; custom domains from Pay-as-you-go ($20/month plus usage) |
 | [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/) plus Access | You configure Access and an identity provider | Needs a bridge | Yes, on a named tunnel | Yes, a domain on Cloudflare | Domain, cloudflared, tunnel, hostname, Access app, identity provider, bridge for stdio | Free tier (see [Cloudflare's pricing](https://www.cloudflare.com/plans/zero-trust-services/)) |
 | [Tailscale Funnel](https://tailscale.com/docs/features/tailscale-funnel) | No auth of its own | Needs a bridge | Yes, `device.tailnet.ts.net` | No | Tailscale on the machine, enable Funnel, auth in your server, bridge for stdio | Not stated in the Funnel doc; available on all plans |
-| MCP Warp | Yes, OAuth at the edge, owner only | Yes, spawns the command | Yes, named per server | No, URLs are under `tunnel.mcpwarp.io` | Install, sign in once on the web, config file, `mcpwarp login`, `mcpwarp up` | Free (100 requests/month, 1 server); [$5 or $10/month](/pricing/) |
+| MCP Warp | Yes, OAuth at the edge, owner only | Yes, spawns the command | Yes, named per server | No, URLs are under `tunnel.mcpwarp.io` | Install, sign in once on the web, config file, `mcpwarp login`, `mcpwarp up` | Free (100 requests/month, 1 server); [$3 or $5/month](/pricing/) |
 
 The "Needs your own domain" column means a domain you register and point at the service. "No" means the service gives you a hostname under its own domain.
 
@@ -115,7 +115,7 @@ blender  stdio  https://blender-anatoly.tunnel.mcpwarp.io/mcp
 
 After that it's `mcpwarp up` each time. The URL stays the same as long as the server's name doesn't change. [Get started](/docs/get-started/) has the full walkthrough, and [Expose a stdio server](/docs/how-to/expose-a-stdio-server/) covers the stdio bridge and its limits.
 
-The trade-offs: `mcpwarp up` must be running, or the URL returns `503`. The Free plan is 100 requests a month and 1 server, and every HTTP request a client makes counts, so Free is for trying it out. Plus is $5 a month with unlimited requests and 1 server; Pro is $10 a month with unlimited requests and servers ([Limits and quotas](/docs/reference/limits-and-quotas/)). MCP Warp is small and new.
+The trade-offs: `mcpwarp up` must be running, or the URL returns `503`. The Free plan is 100 requests a month and 1 server, and every HTTP request a client makes counts, so Free is for trying it out. Plus is $3 a month with unlimited requests and 1 server; Pro is $5 a month with unlimited requests and servers ([Limits and quotas](/docs/reference/limits-and-quotas/)). MCP Warp is small and new.
 
 MCP Warp isn't certified by Anthropic or OpenAI; it's built to work with Claude and ChatGPT as a standard Streamable HTTP MCP client.
 

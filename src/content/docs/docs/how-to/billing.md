@@ -10,33 +10,33 @@ description: Upgrade, change, or cancel your MCP Warp plan, and how refunds work
 | Plan | Price | Requests | Servers |
 | --- | --- | --- | --- |
 | Free | $0 | 100/month | 1 |
-| Plus | $5/month | Unlimited | 1 |
-| Pro | $10/month | Unlimited | Unlimited (fair use) |
+| Plus | $3/month or $30/year | Unlimited | 1 |
+| Pro | $5/month or $50/year | Unlimited | Unlimited (fair use) |
 
 ## Upgrade
 
 1. Sign in at [web.mcpwarp.io](https://web.mcpwarp.io) and go to Settings > Billing.
 2. Choose "Upgrade to Plus" or "Upgrade to Pro."
-3. This opens the checkout page in a new tab. Complete payment there.
+3. The button takes you to a secure checkout page from Polar, our payment provider, where you choose monthly or yearly billing. Complete payment there.
 
 Your new plan applies as soon as checkout completes.
 
 ## Change plan, cancel, or get invoices
 
-From Settings > Billing, choose "Manage billing" to open the billing portal in a new tab. There, you can:
+From Settings > Billing, choose "Change plan" or "Cancel subscription" to open the billing portal in a new tab. There, you can:
 
 - Switch between Plus and Pro
 - Cancel your subscription
 - Update your payment method
 - Download invoices
 
-There is no in-app cancel or plan switch — all of that happens in the billing portal. You can also cancel by emailing [support@mcpwarp.io](mailto:support@mcpwarp.io).
+You can also cancel by emailing [support@mcpwarp.io](mailto:support@mcpwarp.io).
 
 There are no free trials, and plan switches aren't prorated in the dashboard; our payment provider handles any proration on its side.
 
 ## What happens when you cancel or downgrade
 
-When you cancel, your paid access continues until the end of the period you've already paid for, then your account returns to Free automatically. There's no partial refund for the unused part of a period.
+When you cancel, your paid access continues until the end of the period you've already paid for, then your account returns to Free automatically. There's no automatic refund for the unused part of a period.
 
 If you downgrade (or your subscription lapses to Free), existing servers are kept, but creating new servers is blocked while you're over your new plan's server cap (1 server on Free and Plus). On Free, the 100-requests-per-month cap applies starting from your next request.
 
@@ -47,4 +47,4 @@ If you're not satisfied with your **first** payment for a paid plan, you can req
 ## Payment provider note
 
 <!-- Mirrors src/data/paymentProvider.ts — update both if the provider changes. -->
-Payments for paid plans are processed by a third-party merchant of record. Its buyer terms and privacy policy apply to your purchase in addition to our Terms; the provider's name and terms are shown at checkout. See the [Terms of Service](/terms/#payments-refunds-and-cancellation) for the full policy.
+Payments for paid tiers are processed by **Polar Software, Inc.** ([polar.sh](https://polar.sh)), which acts as the merchant of record for your purchase. Polar's [buyer terms](https://polar.sh/legal/checkout-buyer-terms) and [privacy policy](https://polar.sh/legal/privacy-policy) apply to your purchase in addition to our Terms. See the [Terms of Service](/terms/#payments-refunds-and-cancellation) for the full policy.

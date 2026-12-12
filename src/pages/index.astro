@@ -4,6 +4,34 @@ import Marketing from '../layouts/Marketing.astro';
 import hero from '../assets/hero.png';
 import tuiUp from '../assets/screenshots/tui-up.png';
 import dashboardServers from '../assets/screenshots/dashboard-servers.png';
+import desktopServers from '../assets/screenshots/desktop-servers.png';
+import SetupTabs from '../components/SetupTabs.astro';
+import { showDownloadPage } from '../data/desktopDownloads';
+
+// Copy follows src/content/docs/docs/desktop/ (index, sign-in, add-a-server).
+const desktopSteps: { n: string; label: string; body: string; download?: boolean }[] = [
+  {
+    n: '1',
+    label: 'Download',
+    body: 'Get the installer for macOS (Apple silicon), Windows or Linux.',
+    download: true,
+  },
+  {
+    n: '2',
+    label: 'Sign in',
+    body: 'Use your Google or GitHub account. No new password to create.',
+  },
+  {
+    n: '3',
+    label: 'Add a server',
+    body: 'Click Add server, then pick one already running on a local port or a package from npm or PyPI.',
+  },
+  {
+    n: '4',
+    label: 'Copy the address',
+    body: 'Click Copy next to its public address and paste it into Claude, ChatGPT or another AI app.',
+  },
+];
 
 const steps: { n: string; label: string; file?: string; code: string }[] = [
   {
@@ -85,7 +113,6 @@ const features = [
         </p>
         <div class="cta-row">
           <a class="cta cta-primary" href="/docs/get-started/">Get started</a>
-          <a class="cta cta-secondary" href="https://web.mcpwarp.io">Sign in</a>
         </div>
       </div>
       <div class="hero-image">
@@ -95,31 +122,62 @@ const features = [
   </section>
 
   <section class="section">
-    <h2>Four steps to a public URL</h2>
-    <div class="steps">
-      {
-        steps.map((step) => (
-          <div class="step">
-            <div class="step-number">{step.n}</div>
-            <p class="step-label">{step.label}</p>
-            {step.file && <p class="step-file"><code>{step.file}</code></p>}
-            <pre><code>{step.code}</code></pre>
-          </div>
-        ))
-      }
-    </div>
-    <p class="steps-note">
-      First time? Sign in once at <a href="https://web.mcpwarp.io">web.mcpwarp.io</a> to pick your
-      username before running <code>mcpwarp up</code>.
-    </p>
-    <p class="steps-note">Windows and Linux packages: see <a href="/docs/get-started/#install">the install guide</a>.</p>
-    <div class="shot">
-      <Image
-        src={tuiUp}
-        alt="The mcpwarp up TUI showing a stdio server and an http server, both active, each with its own public tunnel URL."
-        width={1152}
-      />
-    </div>
+    <SetupTabs enabled={showDownloadPage}>
+      <h2 slot="heading">Four steps to a public URL</h2>
+      <Fragment slot="desktop">
+        <div class="steps">
+          {
+            desktopSteps.map((step) => (
+              <div class="step">
+                <div class="step-number">{step.n}</div>
+                <p class="step-label">{step.label}</p>
+                <p class="step-body">{step.body}</p>
+                {step.download && (
+                  <a class="cta cta-primary step-cta" href="/download/">
+                    Download the app
+                  </a>
+                )}
+              </div>
+            ))
+          }
+        </div>
+        <p class="steps-note">
+          First time? Sign in once at <a href="https://web.mcpwarp.io">web.mcpwarp.io</a> to pick your
+          username. It's part of every public address.
+        </p>
+        <div class="shot shot-window">
+          <Image
+            src={desktopServers}
+            alt="The MCP Warp desktop app's Servers list with an Add server button: one paused server, and one online server showing its public address with a Copy button."
+            width={1152}
+          />
+        </div>
+      </Fragment>
+      <div class="steps">
+        {
+          steps.map((step) => (
+            <div class="step">
+              <div class="step-number">{step.n}</div>
+              <p class="step-label">{step.label}</p>
+              {step.file && <p class="step-file"><code>{step.file}</code></p>}
+              <pre tabindex="0" role="group" aria-label={`${step.label} command`}><code>{step.code}</code></pre>
+            </div>
+          ))
+        }
+      </div>
+      <p class="steps-note">
+        First time? Sign in once at <a href="https://web.mcpwarp.io">web.mcpwarp.io</a> to pick your
+        username before running <code>mcpwarp up</code>.
+      </p>
+      <p class="steps-note">Windows and Linux packages: see <a href="/docs/get-started/#install">the install guide</a>.</p>
+      <div class="shot">
+        <Image
+          src={tuiUp}
+          alt="The mcpwarp up TUI showing a stdio server and an http server, both active, each with its own public tunnel URL."
+          width={1152}
+        />
+      </div>
+    </SetupTabs>
   </section>
 
   <section class="section">
@@ -155,7 +213,7 @@ const features = [
 
   <section class="section pricing-teaser">
     <h2>Simple pricing</h2>
-    <p>Free to try. $5/month for unlimited requests. $10/month for unlimited servers.</p>
+    <p>Free to try. $3/month for unlimited requests. $5/month for unlimited servers.</p>
     <a class="cta cta-secondary" href="/pricing/">See pricing</a>
   </section>
 </Marketing>
@@ -250,8 +308,14 @@ const features = [
       grid-template-columns: repeat(4, 1fr);
     }
   }
+  .section :global(.setup-head) h2 {
+    margin: 0;
+  }
   .step {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    margin: 0;
     border: 1px solid var(--sl-color-gray-5);
     border-radius: 0.75rem;
     padding: 1.5rem;
@@ -259,6 +323,7 @@ const features = [
   }
   .step-number {
     display: inline-flex;
+    align-self: flex-start;
     align-items: center;
     justify-content: center;
     width: 2rem;
@@ -267,7 +332,7 @@ const features = [
     background-color: var(--color-accent-500);
     color: var(--color-gray-950);
     font-weight: 700;
-    margin-bottom: 0.75rem;
+    margin: 0 0 0.75rem;
   }
   .step-label {
     font-weight: 600;
@@ -275,9 +340,47 @@ const features = [
     margin: 0 0 0.75rem;
   }
   .step pre {
-    margin: 0;
-    font-size: 0.85rem;
+    margin: 0 -1.5rem;
+    padding: 0.875rem 1.5rem;
+    border: 0;
+    border-block: 1px solid var(--sl-color-gray-5);
+    border-radius: 0;
+    /* Accent edge on whichever side has more to scroll to; the "local"
+       covers hide it once that side is reached. */
+    --scroll-edge: color-mix(in oklab, var(--sl-color-accent) 40%, transparent);
+    background:
+      linear-gradient(to right, var(--sl-color-black) 40%, transparent) left / 2rem 100% no-repeat local,
+      linear-gradient(to left, var(--sl-color-black) 40%, transparent) right / 2rem 100% no-repeat local,
+      linear-gradient(to right, var(--scroll-edge), transparent) left / 0.75rem 100% no-repeat scroll,
+      linear-gradient(to left, var(--scroll-edge), transparent) right / 0.75rem 100% no-repeat scroll,
+      var(--sl-color-black);
+    font-size: 0.8rem;
+    line-height: 1.6;
     overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sl-color-gray-4) transparent;
+  }
+  @media (max-width: 47.99rem) {
+    .step pre:last-child {
+      margin-bottom: -1.5rem;
+      border-bottom: 0;
+      border-radius: 0 0 calc(0.75rem - 1px) calc(0.75rem - 1px);
+    }
+  }
+  .step pre:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: -2px;
+  }
+  .step-body {
+    margin: 0 0 1.25rem;
+    color: var(--sl-color-gray-3);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .step-cta {
+    align-self: flex-start;
+    margin-top: auto;
+    font-size: 0.9rem;
   }
   .step-file {
     margin: 0 0 0.5rem;
@@ -298,6 +401,22 @@ const features = [
     height: auto;
     border-radius: 0.75rem;
     box-shadow: 0 20px 60px -20px var(--color-brand-glow);
+  }
+  /* Light-themed app window on a neutral panel; the PNG has transparent
+     rounded corners, so the shadow follows its alpha. */
+  .shot-window {
+    padding: clamp(1rem, 4vw, 2.5rem);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 1rem;
+    background:
+      radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--sl-color-accent) 14%, transparent), transparent 70%),
+      var(--sl-color-gray-6);
+  }
+  .shot-window :global(img) {
+    margin: 0 auto;
+    border-radius: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 18px 36px rgb(0 0 0 / 0.35));
   }
 
   .features {

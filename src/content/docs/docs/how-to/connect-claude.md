@@ -11,11 +11,11 @@ When you add a custom connector on claude.ai or in Claude Desktop, Claude calls 
 
 ## claude.ai (web) and Claude Desktop
 
-Add a custom connector / remote MCP server and paste the URL from your `mcpwarp up` table. Complete the OAuth sign-in when prompted — this is the standard MCP OAuth flow, and it authorizes that specific Claude account against that specific server.
+Add a custom connector / remote MCP server and paste the URL from your `mcpwarp up` table, for example `https://notes-anatoly.tunnel.mcpwarp.io/mcp`. Keep the `/mcp` at the end: any other path returns `404`. Complete the OAuth sign-in when prompted — this is the standard MCP OAuth flow, and it authorizes that specific Claude account against that specific server.
 
 On claude.ai, the Add custom connector dialog first asks for a name and your server's `*.tunnel.mcpwarp.io/mcp` URL:
 
-![claude.ai Add custom connector dialog with the name DeepWiki and the URL https://deepwiki-anatolyt.tunnel.mcpwarp.io/mcp filled in.](../../../../assets/screenshots/claude-connect.png)
+![claude.ai Add custom connector dialog with the name DeepWiki and the URL https://deepwiki-example.tunnel.mcpwarp.io/mcp filled in.](../../../../assets/screenshots/claude-connect.png)
 
 After Continue, claude.ai detects OAuth and dynamic client registration from the URL, so "Sign in now" and "Register automatically" are already selected; keep them and click Add:
 

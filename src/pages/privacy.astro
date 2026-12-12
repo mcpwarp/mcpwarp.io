@@ -8,7 +8,7 @@ import { paymentProvider } from '../data/paymentProvider';
 <Marketing title="Privacy" description="MCP Warp privacy policy.">
   <section class="legal">
     <h1>Privacy Policy</h1>
-    <p class="effective-date"><strong>Effective date:</strong> October 8, 2026</p>
+    <p class="effective-date"><strong>Effective date:</strong> December 12, 2026</p>
 
     <div class="callout">
       <p><strong>The short version.</strong> This summary is for convenience only — the full policy below is what applies.</p>
@@ -16,6 +16,7 @@ import { paymentProvider } from '../data/paymentProvider';
         <li>mcpwarp.io sets no cookies. It counts page views with a self-hosted, cookieless analytics service (Umami) on our own infrastructure; no third-party analytics or tracking scripts run.</li>
         <li>The tunnel <strong>relays</strong> your MCP request and response bodies to your machine. An automated monitoring service inspects this traffic to detect abuse and illegal activity, and keeps the calling client's IP address and request metadata. Beyond a short-lived processing queue, message content is stored, and can be viewed by a person, only if your account is flagged for review. See "Traffic Monitoring" below.</li>
         <li>The dashboard at web.mcpwarp.io sets one httpOnly session cookie to keep you signed in.</li>
+        <li>The community forum and the dashboard each need their own account; the forum and the dashboard use cookies to keep you signed in.</li>
         <li>We collect account data (email, username, account identifier), your server's name, kind and status, monthly usage counters, subscription data from our payment provider, and personal access token hashes.</li>
         <li>Card details never touch our servers — our payment provider handles checkout and payment as merchant of record.</li>
         <li>Service logs and request traces are kept for 14 days. Performance metrics are aggregate, contain no personal data, and are deleted within 45 days. Traffic monitoring data has its own retention, listed in "Traffic Monitoring" below.</li>
@@ -44,10 +45,29 @@ import { paymentProvider } from '../data/paymentProvider';
       infrastructure.
     </p>
 
+    <h3>Community Forum (forum.mcpwarp.io)</h3>
+    <p>
+      We operate a self-hosted <a href="https://www.discourse.org">Discourse</a> community forum.
+      When you use the forum, we collect:
+    </p>
+    <ul>
+      <li><strong>Account information:</strong> email address, username, and display name. Accounts are created through our self-hosted <a href="https://www.keycloak.org">Keycloak</a> identity provider, which supports Google and GitHub social login.</li>
+      <li><strong>Posts and messages:</strong> all content you publish, including topics, replies, and direct messages.</li>
+      <li><strong>Uploaded files:</strong> images and attachments you upload to posts.</li>
+      <li><strong>IP addresses:</strong> logged for security and anti-abuse purposes.</li>
+      <li><strong>Activity data:</strong> page views, read tracking, visit history, and notification preferences.</li>
+      <li><strong>Cookies:</strong> the forum sets <code>_t</code> (authentication token) and <code>_forum_session</code> (session) cookies, which are required for the forum to function.</li>
+    </ul>
+    <p>
+      All forum data is stored in a self-hosted PostgreSQL database on MCP Warp infrastructure,
+      except uploaded files, which are stored in Backblaze B2 (EU). Email notifications from the
+      forum are delivered via Brevo.
+    </p>
+
     <h3>Dashboard Account</h3>
     <p>When you create an account at web.mcpwarp.io, we collect:</p>
     <ul>
-      <li><strong>Authentication data:</strong> your email address, your username, and the account identifier issued by our authentication service, managed through our self-hosted Keycloak identity provider.</li>
+      <li><strong>Authentication data:</strong> your email address, your username, and the account identifier issued by our authentication service, managed through our self-hosted Keycloak identity provider, which also handles forum authentication.</li>
       <li><strong>Cookies:</strong> web.mcpwarp.io sets one session cookie (<code>__Host-sid</code>, HttpOnly, Secure, SameSite=Strict, 30 days sliding) and a short-lived state cookie during sign-in. No analytics and no third-party scripts run on web.mcpwarp.io. No cookies are set on mcpwarp.io. Our payment provider's hosted checkout runs on its own domain under its own policy.</li>
     </ul>
 
@@ -117,13 +137,14 @@ import { paymentProvider } from '../data/paymentProvider';
       <li><strong>Expiration date:</strong> when your current subscription period ends (for paid plans).</li>
     </ul>
     <p>
-      Payments for paid plans are handled by our third-party payment provider; see the
-      <a href="/terms/#payments-refunds-and-cancellation">Terms of Service (Payments section)</a>.
-      Your payment details (card number, billing address, and related checkout information,
-      which may include your IP address collected for tax-location and fraud-prevention
-      purposes) are collected and processed by the payment provider on its own checkout pages
-      under its own privacy policy. Card numbers never reach our servers and we do not store
-      them.
+      Payments for paid tiers are handled by our third-party Payment Provider — see the
+      <a href="/terms/#payments-refunds-and-cancellation">Terms of Service (Payments section)</a>
+      for the current status. Your payment details — card number, billing address, and related
+      checkout information (which may include your IP address, collected for tax-location and
+      fraud-prevention purposes) — are collected and processed by the Payment Provider on its own
+      checkout pages, under its own privacy policy. Card numbers never reach our servers and we
+      do not store them. Where the Payment Provider acts as merchant of record, it is the seller
+      of record for your purchase and an independent controller of the payment data it collects.
     </p>
     <PaymentProvider context="privacy" />
 
@@ -203,6 +224,8 @@ import { paymentProvider } from '../data/paymentProvider';
       </li>
       <li>Card and payment details never touch our servers — see "Subscription Data" above.</li>
       <li>No third-party analytics or tracking scripts run on mcpwarp.io or the dashboard. mcpwarp.io counts page views with self-hosted, cookieless Umami.</li>
+      <li><strong>No tracking cookies</strong> are set by the main website (mcpwarp.io). The community forum (forum.mcpwarp.io) and the dashboard (web.mcpwarp.io) use cookies for authentication — see the respective sections above.</li>
+      <li><strong>No user accounts</strong> are required on the main website (mcpwarp.io). The community forum and the dashboard each require separate accounts — see the respective sections above.</li>
     </ul>
 
     <h2>3. Third-Party Services</h2>
@@ -244,10 +267,10 @@ import { paymentProvider } from '../data/paymentProvider';
           }
           {paymentProvider && (
             <tr>
-              <td>{paymentProvider.name}</td>
-              <td>Merchant of record: payment processing and checkout (since {paymentProvider.since})</td>
+              <td>{paymentProvider.name} (merchant of record)</td>
+              <td>Payment processing and checkout{paymentProvider.since && ` (since ${paymentProvider.since})`}</td>
               <td>
-                <a href={paymentProvider.privacyUrl}>{paymentProvider.name} Privacy</a>
+                <a href={paymentProvider.privacyUrl}>{paymentProvider.shortName} Privacy Policy</a>
               </td>
             </tr>
           )}
@@ -271,8 +294,15 @@ import { paymentProvider } from '../data/paymentProvider';
     <ul>
       <li><strong>Access your data</strong> — view your account information, server configuration, and subscription status through the dashboard.</li>
       <li><strong>Manage your data yourself</strong> — you can delete servers and revoke personal access tokens yourself in the dashboard at any time.</li>
-      <li><strong>Access, export, or delete your account data</strong> — email <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>. We handle these requests manually and confirm by email. This includes traffic monitoring data, which has no self-service view in the dashboard. We retain records we must keep for tax or accounting purposes.</li>
-      <li><strong>Cancel your subscription</strong> — downgrade from a paid plan to Free at any time through the billing portal (Settings &gt; Billing &gt; Manage billing).</li>
+      <li><strong>Access, export, or delete your account data</strong> — email <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a> from the account's email address (for deletion, see <a href="/delete-account/">Delete your account</a>). We handle these requests manually and confirm by email. This includes traffic monitoring data, which has no self-service view in the dashboard. We retain records we must keep for tax or accounting purposes.</li>
+      <li><strong>Cancel your subscription</strong> — downgrade from a paid tier to the free tier at any time through the dashboard (Settings &gt; Billing &gt; Cancel subscription).</li>
+    </ul>
+    <p><strong>Forum users</strong> additionally have the right to:</p>
+    <ul>
+      <li><strong>Edit or delete</strong> your own posts and direct messages</li>
+      <li><strong>Export your data</strong> via the Discourse profile settings (account data download)</li>
+      <li><strong>Delete your account</strong> via profile settings or by contacting us — this anonymizes your posts (see Data Retention below)</li>
+      <li><strong>Control notifications</strong> — manage email notification preferences in your forum profile</li>
     </ul>
 
     <h2>5. Data Retention</h2>
@@ -285,6 +315,9 @@ import { paymentProvider } from '../data/paymentProvider';
       <li><strong>Personal access token hashes</strong> are retained until you revoke the token or delete your account.</li>
       <li><strong>Dashboard sessions</strong> are retained for up to <strong>30 days</strong>.</li>
       <li><strong>Website analytics (Umami)</strong> are kept until deleted.</li>
+      <li><strong>Forum posts</strong> are retained for as long as the forum operates. Soft-deleted posts are permanently purged after 30 days.</li>
+      <li><strong>Forum IP addresses</strong> are retained for security and anti-abuse purposes.</li>
+      <li><strong>Forum account deletion</strong> anonymizes your posts (author replaced with a generic label) but does not remove the post content, as other users may have relied on or replied to it.</li>
       <li><strong>Traffic monitoring data</strong> (counters, client IP records, message records, stored bodies, and flag records) has its own retention periods, listed under "How long" in <a href="#traffic-monitoring">Traffic Monitoring</a> above. Deleting your account does not delete it automatically; on a deletion request, our administrators delete it by hand.</li>
       <li><strong>Database backups</strong>, including account and traffic monitoring data, are kept in Cloudflare R2 for about <strong>7 days</strong>, so deleted data can remain in backups for up to that long.</li>
     </ul>

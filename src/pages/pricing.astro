@@ -1,32 +1,40 @@
 ---
 import Marketing from '../layouts/Marketing.astro';
+import { paymentProvider } from '../data/paymentProvider';
 
 const tiers = [
   {
     name: 'Free',
     price: '$0',
     period: '',
+    yearly: '',
     highlight: false,
     features: ['100 requests/month', '1 server'],
     cta: { label: 'Get started', href: '/docs/get-started/' },
   },
   {
     name: 'Plus',
-    price: '$5',
+    price: '$3',
     period: '/month',
+    yearly: '$30',
     highlight: true,
     features: ['Unlimited requests', '1 server'],
     cta: { label: 'Upgrade to Plus', href: 'https://web.mcpwarp.io/settings' },
   },
   {
     name: 'Pro',
-    price: '$10',
+    price: '$5',
     period: '/month',
+    yearly: '$50',
     highlight: false,
     features: ['Unlimited requests', 'Unlimited servers (fair use)'],
     cta: { label: 'Upgrade to Pro', href: 'https://web.mcpwarp.io/settings' },
   },
 ];
+
+// The Free card renders an invisible copy of a paid pill so its feature list
+// lines up with Plus and Pro, even when the pill wraps.
+const spacerYearly = tiers.find((t) => t.yearly)?.yearly ?? '';
 
 const faqs = [
   {
@@ -38,12 +46,12 @@ const faqs = [
     a: 'On the Free plan, once you hit 100 requests in a month, further requests get a hard 429 block until the counter resets at the start of the next UTC month.',
   },
   {
-    q: 'Can I cancel?',
-    a: 'Yes, any time. Open Settings &gt; Billing, then "Manage billing" to cancel in the billing portal, or email <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>. You keep access until the end of the paid period, then the account returns to Free. See <a href="/docs/how-to/billing/">Manage your subscription</a>.',
+    q: 'Can I cancel or get a refund?',
+    a: 'You can cancel anytime (Settings &gt; Billing, then "Cancel subscription", or email <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>), and your access stays active until the end of the period you\'ve already paid for, with no automatic refund for unused time. Your first payment comes with a <strong>14-day money-back guarantee</strong>: just email <a href="mailto:support@mcpwarp.io">support@mcpwarp.io</a>. Refunds are handled per the <a href="/terms/#payments-refunds-and-cancellation">Terms of Service</a>. See <a href="/docs/how-to/billing/">Manage your subscription</a>.',
   },
   {
-    q: 'How do refunds work?',
-    a: 'There\'s a 14-day money-back guarantee on your first payment for a paid plan; renewals aren\'t covered. See <a href="/terms/#payments-refunds-and-cancellation">Payments, Refunds, and Cancellation</a> in the Terms for the full policy.',
+    q: 'I\'ve used up my monthly requests. How do I upgrade?',
+    a: `When your requests start getting a 429 response, your account has reached the Free plan's limit. To remove it, sign in to your <a href="https://web.mcpwarp.io/settings">web dashboard</a>, go to <strong>Settings &gt; Billing</strong>, and choose <strong>Upgrade to Plus</strong>. Plus ($3/month) is the cheapest plan with no request limits. If you also need more than one server, choose <strong>Upgrade to Pro</strong> ($5/month) instead. The button takes you to a secure checkout page from ${paymentProvider ? `${paymentProvider.shortName}, our payment provider` : 'our payment provider'}, where you choose monthly or yearly billing. Complete payment there.`,
   },
   {
     q: 'Do I need an account?',
@@ -56,6 +64,7 @@ const faqs = [
   <section class="intro">
     <h1>Pricing</h1>
     <p>Start free. Upgrade when you need more. Usage resets at the start of every UTC month.</p>
+    <p class="early">Early adopter pricing.</p>
   </section>
 
   <section class="cards">
@@ -67,6 +76,9 @@ const faqs = [
           <p class="price">
             {tier.price}
             <span class="period">{tier.period}</span>
+          </p>
+          <p class={`yearly ${tier.yearly ? '' : 'yearly-spacer'}`} aria-hidden={tier.yearly ? undefined : 'true'}>
+            <span>or {tier.yearly || spacerYearly}/year</span> <span>— 2 months free</span>
           </p>
           <ul>
             {tier.features.map((f) => (
@@ -97,8 +109,8 @@ const faqs = [
           <tr>
             <td>Price</td>
             <td>$0</td>
-            <td>$5/month</td>
-            <td>$10/month</td>
+            <td>$3/month or $30/year</td>
+            <td>$5/month or $50/year</td>
           </tr>
           <tr>
             <td>Requests</td>
@@ -129,6 +141,9 @@ const faqs = [
         ))
       }
     </dl>
+    <p class="disclaimer">
+      <em>Disclaimer: MCP is an open standard originated by Anthropic; MCP Warp is not affiliated with or endorsed by Anthropic.</em>
+    </p>
   </section>
 </Marketing>
 
@@ -153,6 +168,11 @@ const faqs = [
     color: var(--sl-color-gray-3);
     max-width: 40rem;
     margin: 0 auto;
+  }
+  .intro p.early {
+    margin-top: 0.75rem;
+    color: var(--sl-color-accent-high);
+    font-weight: 600;
   }
 
   .cards {
@@ -197,7 +217,39 @@ const faqs = [
     font-size: 2.25rem;
     font-weight: 700;
     color: var(--sl-color-white);
-    margin: 0 0 1.25rem;
+    margin: 0;
+  }
+  .yearly {
+    align-self: flex-start;
+    margin: 0.6rem 0 1.25rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--color-accent-600);
+    border-radius: 9999px;
+    background-color: color-mix(in oklab, var(--color-accent-400) 15%, transparent);
+    color: var(--color-accent-200);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .yearly span {
+    white-space: nowrap;
+  }
+  :global([data-theme='light']) .yearly {
+    border-color: var(--color-accent-300);
+    background-color: var(--color-accent-100);
+    color: var(--color-accent-800);
+  }
+  .yearly-spacer {
+    visibility: hidden;
+  }
+  @media (max-width: 55.99rem) {
+    .yearly-spacer {
+      height: 0;
+      margin-top: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+    }
   }
   .period {
     font-size: 1rem;
@@ -284,5 +336,12 @@ const faqs = [
   }
   .faq dd :global(a) {
     color: var(--sl-color-accent-high);
+  }
+  .disclaimer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-gray-3);
+    font-size: 0.875rem;
   }
 </style>

@@ -1,0 +1,29 @@
+---
+title: Control Unity from claude.ai and ChatGPT with AI Game Developer (Unity-MCP)
+description: Run IvanMurzak's Unity-MCP server over Streamable HTTP and expose it with MCP Warp so claude.ai, ChatGPT and the Claude phone app can drive Unity.
+---
+
+**The AI Game Developer server for Unity already speaks Streamable HTTP, so MCP Warp only forwards to it on port 8080, and claude.ai or ChatGPT can create GameObjects, run C# code in the Editor and capture the Game view.**
+
+With [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) (branded "AI Game Developer") reachable, your AI assistant can use its 70+ tools ([full list](https://ai-game.dev/docs/tools)).
+
+:::note[Not yet validated]
+This recipe follows the project's README and hasn't been tested end to end yet.
+:::
+
+## What you need
+
+- Unity on Windows, macOS or Linux, with a project whose path has no spaces.
+- The AI Game Developer plugin in your project, and its `gamedev-mcp-server`, which the plugin downloads for you.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose an HTTP server](/docs/how-to/expose-an-http-server/).
+
+## Set it up
+
+1. Install the AI Game Developer plugin from the [GitHub releases](https://github.com/IvanMurzak/Unity-MCP/releases) and open **Window → AI Game Developer**. Check that its port is `8080`.
+2. From the plugin's download folder (`Library/mcp-server/<platform>/` in your project), start the server in Streamable HTTP mode with `./gamedev-mcp-server --port 8080 --client-transport streamableHttp`, as the [Unity-MCP README](https://github.com/IvanMurzak/Unity-MCP) describes. Leave its authorization at the default: MCP Warp adds OAuth in front of the public address.
+3. In MCP Warp, click **Add server**, then **Running on my computer**, and enter `http://localhost:8080` in **Port or address**.
+4. Click **Test connection**. {/* TODO verify: whether the server's MCP endpoint is at "/" or "/mcp" on port 8080; the README's client config uses http://localhost:8080 with no path. */}
+5. Set **Name** to `ai-game-developer` and click **Add server**.
+6. Copy the public address with **Copy**, and add it as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+
+The app only forwards to the server, so keep the server and Unity running while you use it.

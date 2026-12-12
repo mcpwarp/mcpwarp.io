@@ -24,4 +24,4 @@ Add the server to `.vscode/mcp.json` with `"type": "http"`:
 
 ## Any other Streamable HTTP client
 
-Add a remote MCP server pointing at the URL from your `mcpwarp up` table, and complete the OAuth sign-in when the client prompts for it. The legacy 2024-11-05 HTTP+SSE transport is not involved — mcpwarp URLs speak Streamable HTTP.
+Add a remote MCP server pointing at the URL from your `mcpwarp up` table, ending in `/mcp` (any other path returns `404`), and complete the OAuth sign-in when the client prompts for it. The legacy 2024-11-05 HTTP+SSE transport is not involved — mcpwarp URLs speak Streamable HTTP.

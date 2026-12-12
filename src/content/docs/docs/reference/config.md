@@ -7,6 +7,8 @@ description: The mcpwarp config.json schema, both server kinds, and naming rules
 
 The top level must be exactly `{"servers": [...]}`, non-empty. Unknown top-level keys are rejected, and duplicate server names are rejected.
 
+A config can list at most 100 servers. More than that is refused with `servers: config has N servers; the limit is 100, remove some` (exit code `2`).
+
 ## Shape
 
 ```json title="~/.mcpwarp/config.json"
@@ -16,8 +18,7 @@ The top level must be exactly `{"servers": [...]}`, non-empty. Unknown top-level
       "name": "blender",
       "kind": "stdio",
       "command": "uvx",
-      "args": ["blender-mcp"],
-      "env": { "BLENDER_PATH": "/Applications/Blender.app" }
+      "args": ["mcp-for-blender"]
     },
     {
       "name": "notes",
@@ -49,9 +50,15 @@ mcpwarp proxies to an already-running Streamable HTTP MCP server. The legacy 202
 | --- | --- | --- |
 | `name` | yes | See naming rules below. |
 | `kind` | yes | `"http"` |
-| `url` | yes | The local Streamable HTTP endpoint to proxy to. `http(s)` only, no query string. |
+| `url` | yes | The local Streamable HTTP endpoint to proxy to. `http(s)` only, no query string — mcpwarp merges each inbound request's own query onto this URL itself. |
+
+`kind` is required in both and has no default. A missing or unknown value fails validation with `<path>.kind: Invalid discriminator value. Expected 'stdio' | 'http'`.
 
 There's no way to attach headers or a bearer token to an `http` target — mcpwarp only proxies to plain local endpoints.
+
+## Public path
+
+There's no per-server path option (it was removed in v0.3.0). Every server is served at `/mcp` on its public URL, and any other path returns `404`. Your local `url` can use whatever path your server listens on; only the public side is fixed to `/mcp`.
 
 ## Naming rules
 

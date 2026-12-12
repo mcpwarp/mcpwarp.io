@@ -1,0 +1,52 @@
+---
+title: 'Cookbook: control desktop apps from claude.ai and ChatGPT'
+description: Recipes for exposing the MCP servers of Blender, Ableton Live, FreeCAD, QGIS, Unity, Figma, KiCad and Rhino to claude.ai, ChatGPT and the Claude phone app.
+---
+
+**Each recipe here takes one desktop app with its own MCP server and makes it usable from claude.ai, ChatGPT and the Claude phone app through MCP Warp.**
+
+:::caution[Not all recipes are tested yet]
+These recipes were written from the projects' READMEs and have not all been validated end to end yet. If one doesn't work for you, [tell us](/docs/get-help/).
+:::
+
+## What "separate process" means
+
+The apps in this cookbook don't speak MCP themselves. Each setup has two parts:
+
+1. An **add-on** inside the app (a plugin, Remote Script or workbench) that opens a local socket and waits for commands.
+2. A separate **MCP server** process that talks to that socket and offers the app's actions as MCP tools.
+
+Desktop clients like Claude Desktop or Cursor start the MCP server on your computer. claude.ai, ChatGPT and the Claude phone app can't, because they run on someone else's servers. MCP Warp starts the MCP server for you (or forwards to it, if it already runs as a web server) and gives it a public, OAuth-protected URL that those clients can reach. The app and its add-on never leave your computer.
+
+## Recipes
+
+{/* TODO verify: transport for Unity (Coplay) — research shows stdio is likely, and the README mentions an HTTP mode, but neither is confirmed. */}
+
+| App | MCP server | Server language | Transport | Desktop app path |
+| --- | --- | --- | --- | --- |
+| [Blender](/docs/cookbook/blender/) | [ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp) | Python | stdio | From a package (sandbox) |
+| [Ableton Live](/docs/cookbook/ableton-live/) | [ahujasid/ableton-mcp](https://github.com/ahujasid/ableton-mcp) | Python | stdio | From a package (sandbox) |
+| [FreeCAD](/docs/cookbook/freecad/) | [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) | Python | stdio | From a package (sandbox) |
+| [QGIS](/docs/cookbook/qgis/) | [jjsantos01/qgis_mcp](https://github.com/jjsantos01/qgis_mcp) | Python | stdio | Custom command (local clone) |
+| [Unity (Coplay)](/docs/cookbook/unity-coplay/) | [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | Python | stdio | From a package (sandbox) |
+| [Unity (IvanMurzak)](/docs/cookbook/unity-ivanmurzak/) | [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) | Prebuilt binary | Streamable HTTP | Running on my computer |
+| [Figma](/docs/cookbook/figma/) | [grab/cursor-talk-to-figma-mcp](https://github.com/grab/cursor-talk-to-figma-mcp) | TypeScript (Bun) | stdio | From a package (sandbox) |
+| [KiCad](/docs/cookbook/kicad/) | [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | Node.js + Python | stdio | Custom command (local clone) |
+| [Rhino](/docs/cookbook/rhino/) | [jingcheng-chen/rhinomcp](https://github.com/jingcheng-chen/rhinomcp) | Python | stdio | From a package (sandbox) |
+
+KiCad is the odd one out: its server needs no add-on inside KiCad. It drives KiCad's own Python module from outside.
+
+## Servers without a recipe
+
+- **Unreal Engine** ([chongdashu/unreal-mcp](https://github.com/chongdashu/unreal-mcp)): no pushes since April 2025, and open issues report problems with Unreal Engine 5.6.
+- **Konnect** for KiCad ([mixelpixx/Konnect](https://github.com/mixelpixx/Konnect)): archived on 2026-10-26; development moved to a closed-source successor.
+
+## Before you start
+
+Every recipe assumes you have:
+
+- An MCP Warp account. Sign in once at [web.mcpwarp.io](https://web.mcpwarp.io) and choose a username.
+- The `mcpwarp` CLI installed and logged in ([Get started](/docs/get-started/)), or the MCP Warp Desktop app signed in.
+- The app itself installed, at the version the recipe lists.
+
+The recipes show the [Desktop app](/download/). Prefer the CLI? Follow [Expose a stdio server](/docs/how-to/expose-a-stdio-server/) or [Expose an HTTP server](/docs/how-to/expose-an-http-server/) with the same package, command or port the recipe gives.
