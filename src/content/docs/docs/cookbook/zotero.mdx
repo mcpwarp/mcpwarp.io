@@ -3,11 +3,15 @@ title: Use your Zotero library from Claude, ChatGPT, Gemini and Grok with Zotero
 description: Install the Zotero MCP server (PyPI zotero-mcp-server) in MCP Warp so Claude, ChatGPT, Gemini and Grok can search your Zotero library and add papers to it.
 ---
 
+import YouTube from '../../../../components/YouTube.astro';
+
 **Your Zotero library becomes something your AI client can search, read and add papers to: MCP Warp installs and runs the Zotero MCP server and gives it a public address.**
+
+<YouTube id="WIE0pcg5wR0" title="Connect Claude, ChatGPT, Gemini and Grok to your Zotero library | MCP Warp" />
 
 The MCP server from [54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) runs as its own program, which MCP Warp starts for you; the project's optional Zotero Agent plugin isn't needed here.
 
-The steps below use Claude (claude.ai). Prefer to watch? [A four-minute video](https://www.youtube.com/watch?v=WIE0pcg5wR0) shows the same steps with Claude.
+The steps below use Claude (claude.ai).
 
 :::note[Tested on 25 December 2026]
 Walked end to end on macOS with Zotero 10.0.11, `zotero-mcp-server` 0.18.0, MCP Warp Desktop 0.1.2 and claude.ai in Manual permission mode. Other AI clients (including the Claude phone app), Windows, Linux and Zotero older than 10 weren't tried, nor an install on a Mac where MCP Warp had never installed a Python package.

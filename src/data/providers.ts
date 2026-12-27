@@ -35,6 +35,12 @@ export const providers: Provider[] = [
     privacyUrl: 'https://www.backblaze.com/company/policy/privacy',
   },
   {
+    name: 'YouTube (Google)',
+    purpose: 'Embedded videos on documentation pages',
+    selfHosted: false,
+    privacyUrl: 'https://policies.google.com/privacy',
+  },
+  {
     name: 'Discourse',
     purpose: 'Community forum',
     selfHosted: true,
