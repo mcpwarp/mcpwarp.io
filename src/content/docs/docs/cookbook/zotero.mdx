@@ -1,0 +1,76 @@
+---
+title: Use your Zotero library from Claude, ChatGPT, Gemini and Grok with Zotero MCP
+description: Install the Zotero MCP server (PyPI zotero-mcp-server) in MCP Warp so Claude, ChatGPT, Gemini and Grok can search your Zotero library and add papers to it.
+---
+
+**Your Zotero library becomes something your AI client can search, read and add papers to: MCP Warp installs and runs the Zotero MCP server and gives it a public address.**
+
+The MCP server from [54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) runs as its own program, which MCP Warp starts for you; the project's optional Zotero Agent plugin isn't needed here.
+
+The steps below use Claude (claude.ai). Prefer to watch? [A four-minute video](https://www.youtube.com/watch?v=WIE0pcg5wR0) shows the same steps with Claude.
+
+:::note[Tested on 25 December 2026]
+Walked end to end on macOS with Zotero 10.0.11, `zotero-mcp-server` 0.18.0, MCP Warp Desktop 0.1.2 and claude.ai in Manual permission mode. Other AI clients (including the Claude phone app), Windows, Linux and Zotero older than 10 weren't tried, nor an install on a Mac where MCP Warp had never installed a Python package.
+:::
+
+## What you need
+
+- Zotero on the same computer. The server's docs say its local API needs Zotero 7 or later, and adding papers locally needs Zotero 10 or later.
+- The MCP server, `zotero-mcp-server` on PyPI, which MCP Warp installs for you.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## Set it up
+
+1. In Zotero, choose **Zotero → Settings...** from the menu bar (right after Zotero starts, the item may read **Preferences...** instead; both open the same window). Open **Advanced** and, under **Miscellaneous**, tick **Allow other applications on this computer to communicate with Zotero**. Zotero shows "Available at `http://localhost:23119/api/`".
+
+   ![Zotero's Advanced settings with "Allow other applications on this computer to communicate with Zotero" ticked, "Available at http://localhost:23119/api/" and a greyed-out Clear Write Authorizations button.](../../../../assets/screenshots/zotero-settings-local-api.png)
+
+2. In MCP Warp, if the window shows "All traffic stopped" with a **Resume traffic** button, click it first; it turns traffic back on for every server in the app. Click **Add server**, then **From a package**, and paste `uvx zotero-mcp-server` into **Package**. Paste the whole line, not only the package name: the form starts on npm, and the bare name brings up npm packages by other people. The app says "Found: zotero-mcp-server 0.18.0 on PyPI", switches **Where it's from** to **PyPI (Python)**, and fills in **Version** and **Name** (`zotero`). Leave everything else as it is.
+
+   ![The Desktop app's From a package form: Package uvx zotero-mcp-server, "Found: zotero-mcp-server 0.18.0 on PyPI", Where it's from PyPI (Python), Version 0.18.0, empty Options for the server and Settings, and Name zotero.](../../../../assets/screenshots/zotero-warp-package-found.png)
+
+3. Scroll down to "This runs someone else's code on your computer." and tick **I trust this package**. Then click **Add server**. The app installs and starts the server, and the form closes by itself when it's done. If this is the first PyPI package you add, the uv that comes with the app also downloads its own Python first.
+
+   ![The bottom of the From a package form: the note that a package can read and change your files, I trust this package ticked, and Cancel, Test only and Add server in the footer.](../../../../assets/screenshots/zotero-warp-trust.png)
+
+4. The **zotero** row goes **Online**. Copy its public address with **Copy**. It looks like `https://zotero-example.tunnel.mcpwarp.io/mcp`. Our [security page](/docs/concepts/security/) says the address only accepts a sign-in from the account that owns the server; we didn't test that with this setup.
+
+   ![The zotero row in the Desktop app: Online, PyPI · zotero-mcp-server, an MCP v2 badge, and the public address (hidden here) with a Copy button.](../../../../assets/screenshots/zotero-warp-row-package.png)
+
+5. On claude.ai, open **Plugins** in the left sidebar, then click **Add → Add custom connector**.
+6. Paste the address into **Server URL** and click **Continue**. On the next screen, change **Name** from "Mcpwarp MCP" to `Zotero`, leave **Sign-in method** on **OAuth** and click **Add**. Sign in to MCP Warp with the account the Desktop app uses, and click **Yes** on "Grant Access to Claude". claude.ai says "Connected to Zotero." If you see "You are already authenticated as different user" instead, your browser is signed in to mcpwarp.io with another account: sign out of mcpwarp.io in that browser, then click **Connect** on the Zotero connector in **Plugins**.
+
+   ![The second screen of claude.ai's Add custom connector dialog: Server URL (hidden here), Name Zotero, Sign-in method OAuth marked Detected, OAuth client Automatic registration (DCR), and Back and Add buttons.](../../../../assets/screenshots/zotero-claude-connector-named.png)
+
+7. In Manual mode, Claude asks before each tool it uses, with **Decline**, **Always allow** and **Allow once**. In Auto mode it may act without asking unless a tool is set to **Always ask**. On the connector's page (**Plugins** in the left sidebar, then **Zotero**), open **Permissions** and keep the tools that change your library, such as **Zotero Add Item**, **Zotero Delete Item** and **Zotero Delete Annotation**, at **Needs approval** or **Always ask**. The server's docs say Zotero Delete Item moves an item to the Trash, and Zotero Delete Annotation deletes an annotation permanently.
+8. Before your first add, know what Zotero's permission means: once you choose **Always Allow** in it, the assistant can change your Zotero library without Zotero asking again, so Claude's approval cards from step 7 are the only check left. You can take it back later; see below. Start a new chat and ask for a paper:
+
+   > Add "Attention Is All You Need" to my Zotero library: https://arxiv.org/abs/1706.03762
+
+   In our two runs, the first **Zotero Add Item** was refused because Zotero hadn't given permission yet. In one run Claude first asked in the chat whether to request it (say yes); in both it then asked to use **Zotero Write Capabilities** and **Zotero Authorize Local Writes**, and told us to switch to Zotero. Zotero's dialog can open behind other windows or on another display, and the card shows a timeout (55 seconds in our test).
+
+   ![The card "Claude wants to use Zotero Authorize Local Writes from Zotero" with App name Claude, Timeout 55, and Decline, Always allow and Allow once buttons.](../../../../assets/screenshots/zotero-claude-authorize-approval.png)
+
+   Zotero shows **Local API Authorization**: "“Claude”, an application running on your computer, wants to modify your Zotero library." Click **Always Allow**, then allow **Zotero Add Item** once more. The paper appears in Zotero with its PDF.
+
+   ![Zotero's Local API Authorization dialog: "“Claude”, an application running on your computer, wants to modify your Zotero library." with Deny, Always Allow and Allow buttons.](../../../../assets/screenshots/zotero-local-api-authorization.png)
+
+9. Add more papers the same way, giving Claude the arXiv link. This is adapted from the request in our test, which added three papers with one approval and no new dialog:
+
+   > Add these three: BERT (https://arxiv.org/abs/1810.04805), the GPT-3 paper (https://arxiv.org/abs/2005.14165) and ResNet (https://arxiv.org/abs/1512.03385).
+
+   ![Zotero's item list with four papers, each with a PDF: Attention Is All You Need, BERT, Deep Residual Learning for Image Recognition and Language Models are Few-Shot Learners.](../../../../assets/screenshots/zotero-library-four-papers.png)
+
+10. Ask about your library. In a new chat, this listed all four papers:
+
+    > What papers do I have in my Zotero library? Give me one line on each.
+
+    Then this compared two papers and gave BibTeX for both:
+
+    > Read the PDFs of the first two and compare them in three short bullets. Then give me BibTeX for both.
+
+    Claude said it read pages 1 to 10 of each PDF, leaving out the appendices and reference lists. We didn't check the comparison.
+
+To take write access back, click **Clear Write Authorizations** in Zotero's Advanced settings. The server's docs say that when Zotero rejects a key, for example because it was revoked from Zotero's side, the server drops it. The key file stays at `~/.config/zotero-mcp/config.json`, and removing the server from MCP Warp doesn't delete it. After our test we clicked **Clear Write Authorizations**, but didn't check that a later write was refused.
+
+Keep MCP Warp running while you use the connector; there's no Terminal window to keep open. In our test the server came back by itself after MCP Warp was quit and reopened, and a question about the library still worked with Zotero quit; reading PDFs and adding papers with Zotero quit weren't tried.

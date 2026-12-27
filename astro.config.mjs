@@ -105,6 +105,7 @@ export default defineConfig({
             { label: 'Figma', link: '/docs/cookbook/figma/' },
             { label: 'KiCad', link: '/docs/cookbook/kicad/' },
             { label: 'Rhino', link: '/docs/cookbook/rhino/' },
+            { label: 'Zotero', link: '/docs/cookbook/zotero/' },
           ],
         },
         {

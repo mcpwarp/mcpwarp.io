@@ -9,6 +9,8 @@ It's ngrok for MCP servers: you keep running your servers locally, MCP Warp hand
 
 MCP Warp runs as the [Desktop app](/download/) ([docs](/docs/desktop/)) or as the `mcpwarp` CLI.
 
+Prefer to watch? [A four-minute overview](https://www.youtube.com/watch?v=ImckEmnsH5Q) shows what MCP Warp is for.
+
 ## Where to go next
 
 - **New here?** Start with [Get started](/docs/get-started/) — install, log in, expose a server, in about five minutes.

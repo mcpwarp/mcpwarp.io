@@ -1,9 +1,9 @@
 ---
-title: 'Cookbook: control desktop apps from claude.ai and ChatGPT'
-description: Recipes for exposing the MCP servers of Blender, Ableton Live, FreeCAD, QGIS, Unity, Figma, KiCad and Rhino to claude.ai, ChatGPT and the Claude phone app.
+title: 'Cookbook: control desktop apps from Claude, ChatGPT, Gemini and Grok'
+description: Recipes for exposing the MCP servers of Blender, Ableton Live, FreeCAD, QGIS, Unity, Figma, KiCad, Rhino and Zotero to Claude, ChatGPT, Gemini and Grok.
 ---
 
-**Each recipe here takes one desktop app with its own MCP server and makes it usable from claude.ai, ChatGPT and the Claude phone app through MCP Warp.**
+**Each recipe here takes one desktop app with its own MCP server and makes it usable from your AI client through MCP Warp.**
 
 :::caution[Not all recipes are tested yet]
 These recipes were written from the projects' READMEs and have not all been validated end to end yet. If one doesn't work for you, [tell us](/docs/get-help/).
@@ -11,12 +11,12 @@ These recipes were written from the projects' READMEs and have not all been vali
 
 ## What "separate process" means
 
-The apps in this cookbook don't speak MCP themselves. Each setup has two parts:
+The apps in this cookbook don't speak MCP themselves. Most setups have two parts:
 
 1. An **add-on** inside the app (a plugin, Remote Script or workbench) that opens a local socket and waits for commands.
 2. A separate **MCP server** process that talks to that socket and offers the app's actions as MCP tools.
 
-Desktop clients like Claude Desktop or Cursor start the MCP server on your computer. claude.ai, ChatGPT and the Claude phone app can't, because they run on someone else's servers. MCP Warp starts the MCP server for you (or forwards to it, if it already runs as a web server) and gives it a public, OAuth-protected URL that those clients can reach. The app and its add-on never leave your computer.
+Desktop clients like Claude Desktop or Cursor start the MCP server on your computer. An AI client on the web can't, because it runs on someone else's servers. MCP Warp starts the MCP server for you (or forwards to it, if it already runs as a web server) and gives it a public, OAuth-protected URL that your AI client can reach. The app and its add-on never leave your computer.
 
 ## Recipes
 
@@ -24,7 +24,7 @@ Desktop clients like Claude Desktop or Cursor start the MCP server on your compu
 
 | App | MCP server | Server language | Transport | Desktop app path |
 | --- | --- | --- | --- | --- |
-| [Blender](/docs/cookbook/blender/) | [ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp) | Python | stdio | From a package (sandbox) |
+| [Blender](/docs/cookbook/blender/) | [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | Python | stdio | From a package (sandbox) |
 | [Ableton Live](/docs/cookbook/ableton-live/) | [ahujasid/ableton-mcp](https://github.com/ahujasid/ableton-mcp) | Python | stdio | From a package (sandbox) |
 | [FreeCAD](/docs/cookbook/freecad/) | [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) | Python | stdio | From a package (sandbox) |
 | [QGIS](/docs/cookbook/qgis/) | [jjsantos01/qgis_mcp](https://github.com/jjsantos01/qgis_mcp) | Python | stdio | Custom command (local clone) |
@@ -33,8 +33,9 @@ Desktop clients like Claude Desktop or Cursor start the MCP server on your compu
 | [Figma](/docs/cookbook/figma/) | [grab/cursor-talk-to-figma-mcp](https://github.com/grab/cursor-talk-to-figma-mcp) | TypeScript (Bun) | stdio | From a package (sandbox) |
 | [KiCad](/docs/cookbook/kicad/) | [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | Node.js + Python | stdio | Custom command (local clone) |
 | [Rhino](/docs/cookbook/rhino/) | [jingcheng-chen/rhinomcp](https://github.com/jingcheng-chen/rhinomcp) | Python | stdio | From a package (sandbox) |
+| [Zotero](/docs/cookbook/zotero/) | [54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) | Python | stdio | From a package (sandbox) |
 
-KiCad is the odd one out: its server needs no add-on inside KiCad. It drives KiCad's own Python module from outside.
+KiCad and Zotero are the exceptions: their servers need no add-on inside the app. KiCad's drives KiCad's own Python module from outside, and Zotero's uses Zotero's built-in local API.
 
 ## Servers without a recipe
 

@@ -1,28 +1,65 @@
 ---
-title: Control Blender from claude.ai and ChatGPT with blender-mcp
-description: Expose the blender-mcp server (PyPI mcp-for-blender) through MCP Warp so claude.ai, ChatGPT and the Claude phone app can build Blender scenes.
+title: Control Blender from Claude, ChatGPT, Gemini and Grok with MCP for Blender
+description: Expose the MCP for Blender server (PyPI mcp-for-blender) through MCP Warp so Claude, ChatGPT, Gemini and Grok can build Blender scenes.
 ---
 
-**Blender becomes a tool claude.ai and ChatGPT can drive: MCP Warp exposes the blender-mcp server, which summarizes your scene, screenshots the viewport and runs Python inside Blender.**
+**Blender becomes a tool your AI client can drive: MCP Warp exposes the MCP for Blender server, which summarizes your scene, screenshots the viewport and runs Python inside Blender.**
 
-[ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp) has 9 tools, enough to build a low poly scene from one prompt.
+[ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) (formerly blender-mcp) can also search and import models from asset libraries and generate 3D models with optional services, but a low poly scene needs none of those.
 
-:::note[Not yet validated]
-This recipe follows the project's README and hasn't been tested end to end yet.
+The steps below use Claude (claude.ai). Prefer to watch? [A four-minute video](https://www.youtube.com/watch?v=RcQujg7wA5g) shows the same steps with Claude.
+
+:::note[Tested on 22 and 23 December 2026]
+Walked end to end on macOS with Blender 5.2.0, the add-on 2.11 from the repository's `main` branch, `mcp-for-blender` 2.7.0, MCP Warp Desktop 0.1.1 and 0.1.2, and claude.ai. Other AI clients, including the Claude phone app, weren't tried with this recipe.
 :::
 
 ## What you need
 
 - Blender 3.0 or later, on macOS, Windows or Linux.
-- The blender-mcp add-on ([`addon.py`](https://github.com/ahujasid/blender-mcp/blob/main/addon.py)) and its MCP server, `mcp-for-blender` on PyPI.
+- The add-on file [`addon.py`](https://github.com/ahujasid/mcp-for-blender/blob/main/addon.py) and its MCP server, `mcp-for-blender` on PyPI, which MCP Warp installs for you.
 - The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
 
 ## Set it up
 
-1. Install `addon.py` in Blender, enable **Interface: MCP for Blender**, then in the 3D View sidebar (**N**) open the **MCP for Blender** tab and click **Connect to Claude**. The [blender-mcp README](https://github.com/ahujasid/blender-mcp) has the details.
-2. In MCP Warp, click **Add server**, then **From a package**, and paste `uvx mcp-for-blender` into **Package**. Telemetry is on by default; under **Settings**, click **+ Add setting** for `DISABLE_TELEMETRY` = `true` to turn it off, or `BLENDER_MCP_SAFE_MODE` = `1` to check scripts before running them and block file, process and network access.
-3. Tick **I trust this package**, set **Name** to `blender`, and click **Add server**.
-4. When the row shows **Online**, copy its public address with **Copy**.
-5. Add that address as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+1. On the [`addon.py`](https://github.com/ahujasid/mcp-for-blender/blob/main/addon.py) page, click the download icon next to **Raw** (its tooltip reads "Download raw file"). In Blender, open **Edit → Preferences... → Add-ons**, click the down arrow at the top right, choose **Install from Disk...** from the menu, and in the file window pick `addon.py` and click **Install from Disk**; if you pasted a path into the window, the first click only ends the text edit, so click it again. **Enable on Install** is ticked by default, and in our test **MCP for Blender** was enabled right away; if it isn't ticked in the list, tick it. On Blender 4.1 and older, use the **Install…** button instead.
 
-Keep Blender open with the add-on connected while you use it. It uses port 9876, like QGIS MCP, so don't run both at once. Save your work first: the assistant can run any Python in Blender.
+   ![Blender's Add-ons preferences with MCP for Blender ticked and expanded: version 2.11, Server Connection with Bind Address localhost, and Telemetry & Privacy with Allow Telemetry off and the note "Off (default): We only collect minimal anonymous usage data".](../../../../assets/screenshots/blender-addon-prefs.png)
+
+2. In the 3D viewport, open the sidebar (**N**) and the **MCP for Blender** tab. The add-on starts listening by itself, so it already says **Connected on localhost:9876** with a **Disconnect** button. If it says **Not connected**, click **Connect to MCP server**.
+
+   ![The MCP for Blender tab in Blender's sidebar showing "Connected on localhost:9876" and a Disconnect button, above the unticked Asset Libraries, AI Model Generation and Cloud Rendering options.](../../../../assets/screenshots/blender-sidebar-connected.png)
+
+3. In MCP Warp, click **Add server**, then **From a package**, and paste `uvx mcp-for-blender` into **Package**. The app finds the package on PyPI and fills in **Where it's from** and **Version**. The server sends minimal anonymous usage data by default; ticking the add-on's **Allow Telemetry** preference, off by default, adds your prompts, code and screenshots. The project's README says `DISABLE_TELEMETRY` = `true` turns all telemetry off, and `BLENDER_MCP_SAFE_MODE` = `1` checks scripts before running them and blocks file, process and network access. To set either one, click **+ Add setting** under **Settings**. We haven't tried either setting.
+4. Set **Name** to `blender` and tick **I trust this package**. Optionally click **Test only**; it ends with **Works:** and the number of tools. Then click **Add server**.
+
+   ![The Desktop app's From a package form with Name blender, a passed test listing get_addon_status, get_scene_info, execute_blender_code, look and more, I trust this package ticked, and Cancel, Test only and Add server in the footer.](../../../../assets/screenshots/blender-warp-test-passed.png)
+
+5. The row goes **Online** by itself. If it shows **Stopped** instead and there's a **Resume traffic** button at the bottom of the window, click it; it turns traffic back on for every server in the app, not only this one. When the row shows **Online**, copy its public address with **Copy**. It looks like `https://blender-example.tunnel.mcpwarp.io/mcp`.
+
+   ![The blender row in the Desktop app: Online, PyPI · mcp-for-blender 2.7.0, an MCP v1 badge, and the public address (hidden here) with a Copy button.](../../../../assets/screenshots/blender-warp-row-online.png)
+
+6. On claude.ai, click the Explore icon in the left sidebar, open the **Plugins** tab, then click **Add → Add custom connector**. (The app's **?** help still says Settings → Connectors; claude.ai no longer has that page.) For ChatGPT, see [Connect ChatGPT](/docs/how-to/connect-chatgpt/) instead.
+
+   ![The Add menu on claude.ai's Plugins tab: Upload plugin, Add custom connector, Add another account, Create a plugin, Create with Claude and Add marketplace.](../../../../assets/screenshots/blender-claude-add-menu.png)
+
+7. Paste the address into **Server URL** and click **Continue**. On the next screen, change **Name** from "Mcpwarp MCP" to `Blender`, leave **Sign-in method** on **OAuth** and click **Add**. Sign in to MCP Warp when asked and click **Yes**. claude.ai says "Connected to Blender."
+
+   ![The second screen of claude.ai's Add custom connector dialog: Server URL (hidden here), Name Blender, Sign-in method OAuth marked Detected, OAuth client Automatic registration (DCR), and Back and Add buttons.](../../../../assets/screenshots/blender-claude-connector-name.png)
+
+8. The connector's page (Explore → **Plugins** → **Blender**) has an **Overview** and a **Permissions** tab. On **Permissions**, every tool starts at **Needs approval**: Claude asks before each use, except in Auto mode. To be asked even in Auto mode, set a tool to **Always ask**.
+
+   ![The Blender connector's Permissions tab on claude.ai: Look under Interactive tools, and Disable telemetry, Execute blender code, Generate 3d and more under Other tools, all set to Needs approval.](../../../../assets/screenshots/blender-claude-permissions.png)
+
+9. Save your work in Blender first: the assistant can run any Python in it. Then start a new chat. Blender is already switched on there; to check, click **+** at the left of the message box ("Add files, connectors, and more"), then **Plugins**, then **Connectors**, which lists each connector with a toggle. Then ask for a scene. This is the prompt behind the scene pictured at the end of this step; your scene will differ:
+
+   > Build a small, good-looking scene in Blender: a cozy low-poly floating island at dusk with a little cabin with a glowing window, a few pine trees, a campfire with a warm light, some rocks and a small pond. Give it nice colors, soft lighting and a gradient sky, add a camera with a pleasing angle, and switch the viewport to rendered view so I can see the result. Check your work by looking at the viewport as you go.
+
+   As Claude works, it shows an approval card for each tool it wants to use, following the **Permissions** settings above. Choose **Always allow** on a card to stop being asked for that tool.
+
+   ![A claude.ai chat with the scene request, and below it the card "Claude wants to use Get addon status from Blender" with Manage connector, the user prompt, and Decline, Always allow and Allow once buttons.](../../../../assets/screenshots/blender-claude-tool-approval.png)
+
+   If the camera frame doesn't fill the viewport when Claude is done, **View → Cameras → Frame Camera Bounds** (**Home**) enlarges it to fill the viewport width, as in the picture below.
+
+   ![A low poly floating island in Blender's viewport: a red-roofed log cabin with a lit window, pine trees, a campfire and a pond, against a violet-to-peach sky.](../../../../assets/screenshots/blender-result.png)
+
+Keep Blender open with the add-on connected while you use it. It uses port 9876, like QGIS MCP, so don't run both at once.
