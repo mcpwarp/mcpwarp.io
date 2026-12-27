@@ -4,8 +4,13 @@ description: Configure mcpwarp to spawn a local stdio MCP server and give it a p
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
+import YouTube from '../../../../components/YouTube.astro';
 
 **Add your stdio MCP server to MCP Warp, as an npm or PyPI package in the Desktop app or as any command with the CLI, and it starts the server for you and gives it a public, OAuth-protected Streamable HTTP URL.**
+
+<YouTube id="ImckEmnsH5Q" title="What MCP Warp is for: Claude, ChatGPT, Gemini and Grok use the MCP servers on your computer" start={61} />
+
+The video starts at the part of the MCP Warp overview that shows this step in the Desktop app.
 
 Web clients like claude.ai and ChatGPT can't spawn a process on your machine, so a stdio server needs two things before they can use it: a bridge that turns HTTP requests into stdio messages, and a public URL that points at that bridge. Usually that means running supergateway or mcp-proxy plus a separate tunnel. mcpwarp does both in one step: it spawns your command, bridges it to Streamable HTTP locally, and gives it a public URL.
 
