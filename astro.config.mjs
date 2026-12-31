@@ -101,7 +101,6 @@ export default defineConfig({
             { label: 'FreeCAD', link: '/docs/cookbook/freecad/' },
             { label: 'QGIS', link: '/docs/cookbook/qgis/' },
             { label: 'Unity (Coplay)', link: '/docs/cookbook/unity-coplay/' },
-            { label: 'Unity (IvanMurzak)', link: '/docs/cookbook/unity-ivanmurzak/' },
             { label: 'Figma', link: '/docs/cookbook/figma/' },
             { label: 'KiCad', link: '/docs/cookbook/kicad/' },
             { label: 'Rhino', link: '/docs/cookbook/rhino/' },

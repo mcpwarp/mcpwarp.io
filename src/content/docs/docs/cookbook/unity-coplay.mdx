@@ -1,30 +1,74 @@
 ---
-title: Control the Unity Editor from Claude, ChatGPT, Gemini and Grok with MCP for Unity
-description: Expose Coplay's MCP for Unity server (PyPI mcpforunityserver) through MCP Warp so Claude, ChatGPT, Gemini and Grok can edit Unity scenes.
+title: Control Unity from Claude, ChatGPT, Gemini and Grok with MCP for Unity
+description: Install the server for Coplay's MCP for Unity plugin (PyPI mcpforunityserver) in MCP Warp so Claude, ChatGPT, Gemini and Grok can build Unity scenes.
 ---
 
-**Coplay's MCP for Unity lets your AI client create GameObjects, edit C# scripts and run tests in the Unity Editor, with MCP Warp running its Python server.**
+import YouTube from '../../../../components/YouTube.astro';
 
-[CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) offers about 50 tools. It's a Coplay project, not a Unity Technologies one.
+**Unity becomes a tool your AI client can drive: the MCP for Unity plugin runs inside the Unity Editor, and MCP Warp installs and runs its server and gives it a public address.**
 
-:::caution[Not yet validated]
-The package and program on this page, `uvx --from mcpforunityserver mcp-for-unity`, are unconfirmed; `uvx mcpforunityserver` is another possibility. In that case you could leave **Program to run** empty, and the app picks the package's only program or the one named like the package; which programs `mcpforunityserver` provides isn't confirmed. Check them against the config written by **Configure All Detected Clients** in the MCP for Unity window. This recipe follows the project's README and hasn't been tested end to end yet.
-:::
+<YouTube id="zRYGbLcD4kQ" title="Connect Claude, ChatGPT, Gemini and Grok to Unity on your computer | MCP Warp" />
 
-{/* TODO verify: the exact uvx command, args and env the MCP for Unity window writes for Claude Desktop. The steps below assume `uvx --from mcpforunityserver mcp-for-unity` with no args or env. */}
+The plugin comes from [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp). Its server, `mcpforunityserver` on PyPI, runs as its own program: MCP Warp starts it for you and talks to it over stdio, and the server connects to the plugin inside Unity.
+
+The steps below use Claude (claude.ai) and show Unity 6.
 
 ## What you need
 
-- Unity 2021.3 LTS through 6.x.
-- The MCP for Unity package in your Unity project, and its server, `mcpforunityserver` on PyPI.
+- Unity, with your project open. Package Manager lists 2021.3 as the plugin's minimum Editor version; we tested Unity 6000.6.9f1.
+- Git on your computer: Unity needs it to install a package from a Git address. The plugin's setup also checks for Python 3.10 or later and uv; we didn't test what happens without them.
+- The MCP for Unity plugin, which you install from a Git address inside Unity, and its server, `mcpforunityserver` on PyPI, which MCP Warp installs for you.
 - The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
 
 ## Set it up
 
-1. In Unity's Package Manager, choose **Add from git URL** and add MCP for Unity, as the [unity-mcp README](https://github.com/CoplayDev/unity-mcp) describes. Then open **Window → MCP for Unity**.
-2. In MCP Warp, click **Add server**, then **From a package**. In **Package**, type `mcpforunityserver` and check that **Where it's from** says **PyPI (Python)**.
-3. Open **More options** and set **Program to run** to `mcp-for-unity`.
-4. Tick **I trust this package**, set **Name** to `unity`, and click **Add server**.
-5. When the row shows **Online**, copy its public address with **Copy**, and add it as a custom connector in [Claude](/docs/how-to/connect-claude/) or [ChatGPT](/docs/how-to/connect-chatgpt/).
+1. In Unity, open **Window → Package Management → Package Manager**. Click **+** at the top left, choose **Install package from git URL...**, paste `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` and click **Install**.
 
-Keep the Editor open with your project loaded while you use it.
+   ![Unity's Package Manager with "Install package from git URL" open and the address https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main in the field, next to the Install button.](../../../../assets/screenshots/unity-coplay-git-url.png)
+
+2. When the install is done, an **MCP Setup** window opens by itself (after about 19 seconds in our test). Its first page checks for Python, uv and Git; in our test all three were already on the computer. Click **Next**. On **Configure MCP Clients**, click **Skip**. The list shows the AI clients the plugin finds on your computer, so yours will differ. **Configure Selected** sets up AI clients on the same computer, which this route doesn't need.
+
+   ![The MCP for Unity Setup window on Configure MCP Clients: the AI clients the plugin found on our computer, all ticked, and the Skip and Configure Selected buttons.](../../../../assets/screenshots/unity-coplay-setup-skip.png)
+
+3. Open **Window → MCP for Unity → Toggle MCP Window**. On the **Connect** tab, **Transport** starts on **HTTP Local**: set it to **Stdio** and click **Start Session**. The plugin doesn't start a session by itself. After a moment it shows **Session Active** with your project's name, and the button turns into **End Session**. The **Unity Socket Port** can change from one session to the next; you don't need it for anything here. You can close the window; the session keeps running.
+
+   ![The MCP for Unity window, v10.4.1, on the Connect tab: Transport Stdio, a Unity Socket Port, "Session Active (CoplayDemo)" with a green dot, and an End Session button.](../../../../assets/screenshots/unity-coplay-session-active.png)
+
+4. In MCP Warp, click **Add server**, then **From a package**, and paste the whole line `uvx --from mcpforunityserver mcp-for-unity --transport stdio` into **Package**. The app says "Found: mcpforunityserver 10.4.1 on PyPI" and fills in the rest: **Where it's from** **PyPI (Python)**, **Version**, `--transport` and `stdio` under **Options for the server**, and `mcp-for-unity` in **Program to run**.
+
+   ![The Desktop app's From a package form: Package uvx --from mcpforunityserver mcp-for-unity --transport stdio, "Found: mcpforunityserver 10.4.1 on PyPI", Where it's from PyPI (Python), Version 10.4.1, Options for the server --transport and stdio, and Program to run mcp-for-unity.](../../../../assets/screenshots/unity-coplay-warp-package-found.png)
+
+5. Scroll down. **How it talks to mcpwarp** is already on **Direct (stdio)**. Change **Name** from `mcpforunityserver` to `unity`; the name becomes part of the public address. Tick **I trust this package** and click **Add server**. The app installs, tests and starts the server, and the form closes by itself when it's done. In our test that took about 6 seconds, probably because the package was already cached on that computer.
+
+   ![The bottom of the From a package form: How it talks to mcpwarp on Direct (stdio), Name unity, I trust this package ticked, and Cancel, Test only and Add server in the footer.](../../../../assets/screenshots/unity-coplay-warp-trust.png)
+
+6. The **unity** row goes **Online**. Copy its public address with **Copy**. It looks like `https://unity-example.tunnel.mcpwarp.io/mcp`. The row shows the state of the server MCP Warp runs, not of Unity; we didn't test what it shows with Unity closed.
+
+   ![The unity row in the Desktop app: Online, PyPI · mcpforunityserver, an MCP v1 badge, and the public address (hidden here) with a Copy button.](../../../../assets/screenshots/unity-coplay-warp-row-online.png)
+
+7. On claude.ai, open **Plugins** in the left sidebar, then click **Add → Add custom connector**.
+8. Paste the address into **Server URL** and click **Continue**. On the next screen, change **Name** from "Mcpwarp MCP" to `Unity`, leave **Sign-in method** on **OAuth** and click **Add**. Sign in to MCP Warp with the account the Desktop app uses, and click **Yes** on "Grant Access to Claude". claude.ai says "Connected to Unity."
+
+   ![The second screen of claude.ai's Add custom connector dialog: Server URL (hidden here), Name Unity, Sign-in method OAuth marked Detected, OAuth client Automatic registration (DCR), and Back and Add buttons.](../../../../assets/screenshots/unity-coplay-claude-connector-name.png)
+
+9. In Manual mode, Claude asks before each tool it uses, with **Decline**, **Always allow** and **Allow once**. In Auto mode it may act without asking unless a tool is set to **Always ask**. In our test the cards were **Manage Scene**, **Execute Code**, **Read Console** and **Manage Camera**. **Execute Code** runs C# code in the Unity Editor: read each of its cards before you allow it, click **Show full input** when the card says "There's more to read before you allow this.", and never choose **Always allow** for it. Claude doesn't save the scene; save it yourself in Unity.
+10. Start a new chat and ask for a scene:
+
+    > In my open Unity scene, build a tall tower of colorful cubes and a heavy ball that smashes into it. I'll press Play myself.
+
+    In both of our test runs, Claude's first attempt to build the scene failed to compile; Claude read the console and fixed it by itself. Expect five to eight cards.
+
+    ![A claude.ai chat with the tower request, Claude's reply "I'll build a cube tower and a heavy wrecking ball directly in your open scene.", and the card "Claude wants to use Manage Scene from Unity" with the action get_hierarchy, and Decline, Always allow and Allow once buttons.](../../../../assets/screenshots/unity-coplay-claude-approval.png)
+
+11. When Claude is done, switch to Unity. If the **Hierarchy** shows the new objects but the **Game** view still looks old, click Unity's title bar once to redraw it. Then press Play yourself. In our test we pressed Play with Unity in front and didn't touch the browser while the scene ran; the ball hit the tower about 2 seconds after Play.
+12. Ask for a change in the same chat, and press Play again:
+
+    > Make the tower twice as tall and the ball bigger and golden. I'll press Play again.
+
+    In our test Claude needed one to three cards for this. In one run the **Game** view again needed a click on Unity's title bar to show the change.
+
+    ![Unity's Game view during Play: a tall tower of colorful cubes breaking apart where a golden ball has hit it.](../../../../assets/screenshots/unity-coplay-result.png)
+
+Keep Unity open with **Session Active**, and MCP Warp running, while you use the connector. In our test, Play mode, a script recompile and the plugin moving to another port all needed nothing from us; the next request worked right away.
+
+From reading the plugin's source, not from a test: at Editor start, the plugin may rewrite existing "UnityMCP" entries in the config files of AI clients on your computer. With MCP Warp you don't need any such entry.
