@@ -1,0 +1,72 @@
+---
+title: Connect a local MCP server to Grok
+description: Give a local MCP server a public HTTPS URL with mcpwarp, then add it to Grok on grok.com as a custom connector.
+---
+
+import YouTube from '../../../../components/YouTube.astro';
+
+**Once MCP Warp gives your server a public address, add it to Grok as a custom connector and sign in when asked.**
+
+<YouTube id="xF7vaR9QZRc" title="How to connect Grok to Blender (Blender MCP, no terminal)" />
+
+## Why Grok needs a public address
+
+Grok's **Add MCP Server** form says it "Adds a remote MCP server so Grok can use its tools in your conversations." A server on `localhost` can be reached only from your own computer. We didn't try a `localhost` address in Grok. MCP Warp gives your local server a public HTTPS address, with MCP Warp's sign-in in front of it.
+
+## Add the connector on grok.com
+
+First add your server to MCP Warp: in the Desktop app, see [Add a server](/docs/desktop/add-a-server/); with the CLI, see [Expose a stdio server](/docs/how-to/expose-a-stdio-server/) or [Expose an HTTP server](/docs/how-to/expose-an-http-server/). When it's online, copy its public address: **Copy** on its row in the Desktop app, or the URL in your `mcpwarp up` table. It looks like `https://notes-anatoly.tunnel.mcpwarp.io/mcp`. Keep the `/mcp` at the end: any other path returns `404`.
+
+The steps and screenshots below are from grok.com in a browser.
+
+1. On grok.com, click **+** at the left of the message box, then **Connectors**, then **Manage connectors**. This opens **Connect Apps** in Grok's settings. Going to `grok.com/connectors` opens the same page.
+
+   ![Grok's + menu: Upload a file, Projects, Skills, Connectors and Files, with the Connectors submenu open and Manage connectors at its bottom. The connectors already in the submenu are hidden here.](../../../../assets/screenshots/grok-connectors-menu.png)
+
+2. Click the **Custom** chip, then **Add a custom connector**.
+
+   ![Grok's Connect Apps page with the Custom chip selected and the Add a custom connector button under Results. The other connectors are hidden here.](../../../../assets/screenshots/grok-custom-add.png)
+
+3. The **Add MCP Server** form opens. Type a **Name** you'll know, such as `Blender` in our test, paste the public address into **Server URL**, and leave **Headers** empty. Click **Add MCP**.
+
+   ![Grok's Add MCP Server form: Adds a remote MCP server so Grok can use its tools in your conversations, Name Blender, Server URL (hidden here), empty Headers Key and Value fields, and Cancel and Add MCP buttons.](../../../../assets/screenshots/grok-add-mcp-server.png)
+
+4. A small window opens with MCP Warp's sign-in page. It can stay blank for a few seconds. Sign in with the account MCP Warp uses on your computer, then click **Yes** on "Grant Access to Grok". This is the standard MCP OAuth flow: it authorizes that Grok account against that server.
+
+   ![MCP Warp's "Grant Access to Grok" page: Do you grant these access privileges? Access the MCP server you selected, Email address, User roles, User profile, with Yes and No buttons.](../../../../assets/screenshots/grok-grant-access.png)
+
+5. The window says "Completing authorization..." and closes by itself. Back in **Connect Apps**, the connector is in the list as **Connected**.
+
+   ![Grok's Connect Apps page, Custom chip selected: Blender, Use this connector in chats, Connected. The other connectors are hidden here.](../../../../assets/screenshots/grok-connected.png)
+
+In our test, our first two tries ended with "Unable to authorize app. We couldn't connect your account." before any sign-in page showed, and the form stayed on "Complete authentication in the popup window...". A retry a minute later failed the same way; about four hours later it worked, twice in a row. We don't know the cause. If you see it, click **Cancel** and try again later.
+
+### Grok doesn't ask before using a tool
+
+:::caution[In our test Grok never asked first]
+In our test Grok never asked before using a tool. It read the scene and ran Python in Blender without a question, and the chat showed only "Executed blender code", not the code. The connector's page lists its tools under **All tools enabled**; we found no option there to make Grok ask first, and we didn't try turning tools off or look through Grok's other settings. Python in Blender can read and change any file your user account can, and this server's generate tools can spend credits. So treat the connector like letting Grok run programs on your computer: save your work in Blender first, keep the connector only on a Grok account nobody else uses, and disconnect it when you're done.
+:::
+
+### Try it
+
+In our test the server was [MCP for Blender](/docs/cookbook/blender/), added in the Desktop app **From a package** with `uvx mcp-for-blender` and the name `blender`. Its add-on was installed and Blender was open. In a new chat, in Grok's **Fast** mode and with no other setup, we asked:
+
+> In Blender, clear the scene and build a small low-poly lighthouse: a white tower with red stripes and a lamp room on top, on a dark rock in a calm blue sea, in bright early evening light under a clear blue sky. Put a warm light in the lamp room. Add a camera that shows the whole lighthouse, switch the viewport to rendered view with Eevee and look through that camera.
+
+Grok built the lighthouse in Blender in one to two minutes. Then:
+
+> Now make it night: a dark blue sky and sea, a lamp room that glows bright yellow, and enough moonlight to still see the lighthouse.
+
+Grok changed the scene to night in under a minute. Your scene will differ.
+
+## Remove the connector
+
+Open **Connect Apps** (`grok.com/connectors`), click **Custom**, then your connector. Its page has **Reauthenticate** and **Disconnect**. **Disconnect** removes the connector at once, with no question, so check the page's heading first.
+
+![The Blender connector's page in Grok: Custom, Reauthenticate and Disconnect buttons, All tools enabled with disable_telemetry, execute_blender_code, get_scene_info, look and more, Server URL (hidden here), and a note that third-party connectors are not built or maintained by xAI.](../../../../assets/screenshots/grok-disconnect.png)
+
+## What we haven't tested
+
+We did not check which Grok plans include custom connectors. We tested only grok.com in a browser, not the Grok mobile or desktop apps, and only with the Blender server. We didn't try the **Headers** fields.
+
+MCP Warp isn't certified by xAI — it's built to work with Grok as a standard Streamable HTTP MCP client.

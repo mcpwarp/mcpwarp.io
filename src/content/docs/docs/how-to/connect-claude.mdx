@@ -5,11 +5,9 @@ description: Give a local MCP server a public HTTPS URL with mcpwarp, then add i
 
 import YouTube from '../../../../components/YouTube.astro';
 
-**Once `mcpwarp up` prints a URL for your server, add it to Claude as a remote MCP server and complete the OAuth sign-in when prompted.**
+**Once MCP Warp gives your server a public address, add it to Claude as a custom connector and sign in when asked.**
 
-<YouTube id="ImckEmnsH5Q" title="What MCP Warp is for: Claude, ChatGPT, Gemini and Grok use the MCP servers on your computer" start={140} />
-
-The video starts at the part of the MCP Warp overview that shows this step on claude.ai.
+<YouTube id="rFUz4bEYoyg" title="How to add a local MCP server to Claude as a custom connector (claude.ai)" />
 
 ## Why localhost doesn't work
 
@@ -17,19 +15,44 @@ When you add a custom connector on claude.ai or in Claude Desktop, Claude calls 
 
 ## claude.ai (web) and Claude Desktop
 
-Add a custom connector / remote MCP server and paste the URL from your `mcpwarp up` table, for example `https://notes-anatoly.tunnel.mcpwarp.io/mcp`. Keep the `/mcp` at the end: any other path returns `404`. Complete the OAuth sign-in when prompted — this is the standard MCP OAuth flow, and it authorizes that specific Claude account against that specific server.
+First add your server to MCP Warp: in the Desktop app, see [Add a server](/docs/desktop/add-a-server/); with the CLI, see [Expose a stdio server](/docs/how-to/expose-a-stdio-server/) or [Expose an HTTP server](/docs/how-to/expose-an-http-server/). When it's online, copy its public address: **Copy** on its row in the Desktop app, or the URL in your `mcpwarp up` table. It looks like `https://notes-anatoly.tunnel.mcpwarp.io/mcp`. Keep the `/mcp` at the end: any other path returns `404`.
 
-On claude.ai, the Add custom connector dialog first asks for a name and your server's `*.tunnel.mcpwarp.io/mcp` URL:
+The steps and screenshots below are from claude.ai in a browser.
 
-![claude.ai Add custom connector dialog with the name DeepWiki and the URL https://deepwiki-example.tunnel.mcpwarp.io/mcp filled in.](../../../../assets/screenshots/claude-connect.png)
+1. On claude.ai, open **Plugins** in the left sidebar, then click **Add → Add custom connector**.
+2. Paste the public address into **Server URL**. The dialog warns that Anthropic hasn't verified this connector; click **Continue**.
 
-After Continue, claude.ai detects OAuth and dynamic client registration from the URL, so "Sign in now" and "Register automatically" are already selected; keep them and click Add:
+   ![The first screen of claude.ai's Add custom connector dialog: Server URL (hidden here), a warning that Anthropic hasn't verified this connector, and Cancel and Continue buttons.](../../../../assets/screenshots/claude-connector-server-url.png)
 
-![claude.ai connector options showing Authentication set to Sign in now and OAuth client set to Register automatically, both marked Detected, with Request headers and Streamable HTTP transport below.](../../../../assets/screenshots/claude-connect-options.png)
+3. On the next screen, select the suggested **Name** ("Mcpwarp MCP") and replace it with a name you'll know, such as `Papers` in our test. Leave **Sign-in method** on **OAuth** and **OAuth client** on **Automatic registration (DCR)**, and click **Add**.
 
-Once you finish the OAuth sign-in, the connector page shows your MCP Warp URL and the server's tools, each with its own permission setting:
+   ![The second screen of the Add custom connector dialog: Server URL (hidden here), Name Papers, Sign-in method OAuth marked Detected, OAuth client Automatic registration (DCR), Add extra header, and Back and Add buttons.](../../../../assets/screenshots/claude-connector-name.png)
 
-![claude.ai connector page for DeepWiki showing the tunnel URL and three tools under Tool permissions set to Always allow.](../../../../assets/screenshots/claude-connector-tools.png)
+4. claude.ai opens MCP Warp's sign-in page. Sign in with the account MCP Warp uses on your computer, then click **Yes** on "Grant Access to Claude". This is the standard MCP OAuth flow: it authorizes that Claude account against that server. If you see "You are already authenticated as different user" instead, your browser is signed in to mcpwarp.io with another account: sign out of mcpwarp.io in that browser, then click **Connect** on the connector in **Plugins**.
+
+   ![MCP Warp's "Grant Access to Claude" page: Do you grant these access privileges? Access the MCP server you selected, Email address, User profile, User roles, with Yes and No buttons.](../../../../assets/screenshots/claude-connector-grant.png)
+
+5. claude.ai says "Connected to Papers." (with your connector's name), and the connector's page shows it as **Connected**.
+
+   ![The Papers connector page on claude.ai: Custom connector, Overview and Permissions tabs, and the Papers connector marked Connected.](../../../../assets/screenshots/claude-connector-connected.png)
+
+In Manual mode, Claude asks before each tool it uses, with **Decline**, **Always allow** and **Allow once**. In Auto mode it may act without asking unless a tool is set to **Always ask**. Each tool's setting is on the **Permissions** tab of the connector's page.
+
+### Try it
+
+In our test the server was the filesystem MCP server, added in the Desktop app **From a package** with `npx -y @modelcontextprotocol/server-filesystem /Users/Shared/Papers` (put your own folder at the end), so it can reach only that folder of demo files. In a new chat we asked:
+
+> In my Papers folder on my computer: which bill is due first, and how much is it?
+
+Claude asked before each of three tools and found the water bill due first. Then:
+
+> Now tidy that folder: sort the files into Bills, Receipts and Warranties, and rename each one like this: Water bill - Millbrook Water - 2027-01-09
+
+Claude made the three folders and moved and renamed the six files, asking before each step:
+
+![Claude's approval card: Claude wants to use Move File from Papers, with Destination /Users/Shared/Papers/Bills/Water bill - Millbrook Water - 2027-01-09.txt, Source /Users/Shared/Papers/scan_0042.txt, and Decline, Always allow and Allow once buttons.](../../../../assets/screenshots/claude-connector-move-card.png)
+
+When we asked for a file outside that folder, the server refused: "Access denied - path outside allowed directories".
 
 ## Claude mobile app
 

@@ -1,0 +1,81 @@
+---
+title: Use your Obsidian vault from Claude, ChatGPT, Gemini and Grok with Obsidian MCP
+description: Install the MCPVault server (npm @bitbonsai/mcpvault) in MCP Warp so Claude, ChatGPT, Gemini and Grok can search, read and write the notes in your Obsidian vault.
+---
+
+import YouTube from '../../../../components/YouTube.astro';
+
+**Your Obsidian vault becomes something your AI client can search, read and write notes in: MCP Warp installs and runs the MCPVault server and gives it a public address.**
+
+<YouTube id="ApquPMPU_nI" title="How to connect Claude to Obsidian on the web (Obsidian MCP)" />
+
+The MCP server from [bitbonsai/mcpvault](https://github.com/bitbonsai/mcpvault) runs as its own program, which MCP Warp starts for you. It works on the files in your vault's folder, so you don't need an Obsidian plugin or an API key.
+
+The steps below use Claude (claude.ai).
+
+## What you need
+
+- Obsidian with a vault on the same computer.
+- The full path of your vault's folder, such as `/path/to/your/vault`; step 1 shows how to find it. Give the whole path: the server doesn't expand `~`, and MCP Warp starts it without a shell.
+- The MCP server, `@bitbonsai/mcpvault` on npm, which MCP Warp installs for you.
+- The [MCP Warp Desktop app](/download/), signed in. Prefer the CLI? See [Expose a stdio server](/docs/how-to/expose-a-stdio-server/).
+
+## What the server can reach
+
+The server reads and writes files in the folder you name, and nothing outside it. So your AI client can change your notes and create new ones there. In our test, a request for a note outside the vault was refused with "Path traversal not allowed". If you only want your AI client to look, add `--read-only` after the path, for example `npx @bitbonsai/mcpvault /path/to/your/vault --read-only`. In our test `--read-only` showed up under **Options for the server** on its own line below the path, and **Test only** found 11 tools instead of 18; the seven that write notes weren't among them.
+
+After you add a server, its settings in MCP Warp have no **Options for the server** field, so to change the folder or add `--read-only` later, remove the server and add it again.
+
+## Set it up
+
+1. Find the full path of your vault's folder. On a Mac (the only system we checked), right-click any note in Obsidian's file explorer and choose **Copy path → from system root**. That copies the note's full path, such as `/Users/Shared/Notes/Meetings/2026-12-10 Budget and date.md`. You paste it in the next step and cut it down to the vault's folder; here that is `/Users/Shared/Notes`.
+
+   ![Obsidian's file explorer with the menu of the note "2026-12-10 Budget and date" open, and Copy path pointing to its three choices: as Obsidian URL, from vault folder and from system root.](../../../../assets/screenshots/obsidian-copy-path-menu.png)
+
+   This is the demo vault from our test:
+
+   ![Obsidian with a vault of community garden notes: folders Garden, Ideas, Meetings and Projects in the file explorer, and the note "2026-12-10 Budget and date" open, with a budget and three tasks.](../../../../assets/screenshots/obsidian-vault.png)
+
+2. In MCP Warp, click **Add server**, then **From a package**, and in **Package** type `npx @bitbonsai/mcpvault `, paste the path after it, and delete everything after the vault's folder. In our test that left `npx @bitbonsai/mcpvault /Users/Shared/Notes`. The app says "Found: @bitbonsai/mcpvault 0.21.0 on npm", sets **Where it's from** to **npm (JavaScript)**, and fills in **Version**, the path under **Options for the server**, and **Name** (`mcpvault`). If the path has a space, put it in double quotes, such as `npx @bitbonsai/mcpvault "/Users/Shared/My Notes"`. **Options for the server** should then show the whole path on one line; the form gives no warning when it doesn't.
+
+   ![The Desktop app's From a package form: Package npx @bitbonsai/mcpvault /Users/Shared/Notes, "Found: @bitbonsai/mcpvault 0.21.0 on npm", Where it's from npm (JavaScript), Version 0.21.0, Options for the server /Users/Shared/Notes, and Name mcpvault.](../../../../assets/screenshots/obsidian-warp-package-found.png)
+
+3. Scroll down. Change **Name** from `mcpvault` to `obsidian`; the name becomes part of the public address. Tick **I trust this package** and click **Add server**. The app installs and starts the server, and the form closes by itself when it's done.
+
+   ![The bottom of the From a package form: Options for the server /Users/Shared/Notes, Name obsidian, the note that a package can read and change your files, I trust this package ticked, and Cancel, Test only and Add server in the footer.](../../../../assets/screenshots/obsidian-warp-trust.png)
+
+4. The **obsidian** row goes **Online**; in our test that took about 7 seconds. **Online** doesn't mean the folder is right. In a local test outside MCP Warp, the server started with a wrong path and then failed every read. So when you first use it, ask for a note you know. Copy its public address with **Copy**. It looks like `https://obsidian-example.tunnel.mcpwarp.io/mcp`. Our [security page](/docs/concepts/security/) says the address only accepts a sign-in from the account that owns the server; we didn't test that with this setup.
+
+   ![The obsidian row in the Desktop app: Online, npm · mcpvault 0.21.0, an MCP v2 badge, and the public address (hidden here) with a Copy button.](../../../../assets/screenshots/obsidian-warp-row-online.png)
+
+5. On claude.ai, open **Plugins** in the left sidebar, then click **Add → Add custom connector**.
+6. Paste the address into **Server URL** and click **Continue**. On the next screen, change **Name** from "Mcpwarp MCP" to `Obsidian`, leave **Sign-in method** on **OAuth** and click **Add**. Sign in to MCP Warp with the account the Desktop app uses, and click **Yes** on "Grant Access to Claude". claude.ai says "Connected to Obsidian."
+
+   ![The second screen of claude.ai's Add custom connector dialog: Server URL (hidden here), Name Obsidian, Sign-in method OAuth marked Detected, OAuth client Automatic registration (DCR), and Back and Add buttons.](../../../../assets/screenshots/obsidian-claude-connector-named.png)
+
+7. In Manual mode, Claude asks before each tool it uses, with **Decline**, **Always allow** and **Allow once**. In Auto mode it may act without asking unless a tool is set to **Always ask**. In our test every tool of the connector started on **Needs approval** in its **Permissions** tab. Read each card before you allow a write: the **Write note** card shows the whole note, and the **Patch note** card shows the old and the new text. Keep the tools that change notes on **Needs approval**; the server's source says its delete tool removes a note for good.
+8. Start a new chat and ask about your notes:
+
+   > Look in the Meetings folder of my Obsidian notes. When is the spring open day, what is the budget, and which tasks are still open?
+
+   In our test Claude asked for three cards, **List directory**, **Search notes** and **Read multiple notes**, and then gave the date, the budget and the five open tasks.
+
+   ![A claude.ai chat with the request about the Meetings folder and the card "Claude wants to use Read multiple notes from Obsidian" with the paths of the three meeting notes, and Decline, Always allow and Allow once buttons.](../../../../assets/screenshots/obsidian-claude-read-approval.png)
+
+9. Ask for a new note in the same chat:
+
+   > Create a note called "Open day checklist" in the Projects folder. List the open tasks as checkboxes, and link each one to the meeting note it came from.
+
+   In our test Claude asked for **List directory** and **Write note**. The new note showed up in Obsidian's file explorer about a second after **Allow once**, with no click in Obsidian. Claude pointed out that the boxes are copies: ticking one doesn't tick it in the meeting note.
+
+   ![The card "Claude wants to use Write note from Obsidian" with Path Projects/Open day checklist.md and the whole note: five unticked tasks, each with a link to its meeting note.](../../../../assets/screenshots/obsidian-claude-write-approval.png)
+
+10. Ask for a change while the note is open in Obsidian:
+
+    > In that checklist, tick off "ask the bakery about bread" and add a task: order name badges.
+
+    In our test Claude asked for **Patch note** twice. After each **Allow once**, the open note changed about a second later, with no click in Obsidian.
+
+    ![Obsidian with Open day checklist open: the bakery task ticked and struck through, four other tasks with links to their meeting notes, and a new task, Order name badges, at the bottom.](../../../../assets/screenshots/obsidian-checklist-changed.png)
+
+Keep MCP Warp running while you use the connector; there's no Terminal window to keep open. The server works on the files, so Obsidian shouldn't need to be running; we kept it open in our test and didn't try the connector with Obsidian closed.

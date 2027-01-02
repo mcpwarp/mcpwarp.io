@@ -1,6 +1,6 @@
 ---
 title: 'Cookbook: control desktop apps from Claude, ChatGPT, Gemini and Grok'
-description: Recipes for exposing the MCP servers of Blender, Ableton Live, FreeCAD, QGIS, Unity, Figma, KiCad, Rhino and Zotero to Claude, ChatGPT, Gemini and Grok.
+description: Recipes for exposing the MCP servers of Blender, Ableton Live, FreeCAD, QGIS, Unity, Figma, KiCad, Rhino, Zotero and Obsidian to Claude, ChatGPT, Gemini and Grok.
 ---
 
 **Each recipe here takes one desktop app with its own MCP server and makes it usable from your AI client through MCP Warp.**
@@ -31,8 +31,9 @@ Desktop clients like Claude Desktop or Cursor start the MCP server on your compu
 | [KiCad](/docs/cookbook/kicad/) | [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | Node.js + Python | stdio | Custom command (local clone) |
 | [Rhino](/docs/cookbook/rhino/) | [jingcheng-chen/rhinomcp](https://github.com/jingcheng-chen/rhinomcp) | Python | stdio | From a package (sandbox) |
 | [Zotero](/docs/cookbook/zotero/) | [54yyyu/zotero-mcp](https://github.com/54yyyu/zotero-mcp) | Python | stdio | From a package (sandbox) |
+| [Obsidian](/docs/cookbook/obsidian/) | [bitbonsai/mcpvault](https://github.com/bitbonsai/mcpvault) | TypeScript (Node.js) | stdio | From a package (sandbox) |
 
-KiCad and Zotero are the exceptions: their servers need no add-on inside the app. KiCad's drives KiCad's own Python module from outside, and Zotero's uses Zotero's built-in local API.
+KiCad, Zotero and Obsidian are the exceptions: their servers need no add-on inside the app. KiCad's drives KiCad's own Python module from outside, Zotero's uses Zotero's built-in local API, and Obsidian's works on the vault's files directly.
 
 ## Servers without a recipe
 

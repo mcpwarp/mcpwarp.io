@@ -77,6 +77,7 @@ export default defineConfig({
             { label: 'Expose an HTTP server', link: '/docs/how-to/expose-an-http-server/' },
             { label: 'Connect Claude', link: '/docs/how-to/connect-claude/' },
             { label: 'Connect ChatGPT', link: '/docs/how-to/connect-chatgpt/' },
+            { label: 'Connect Grok', link: '/docs/how-to/connect-grok/' },
             { label: 'Connect other clients', link: '/docs/how-to/connect-other-clients/' },
             { label: 'Manage your subscription', link: '/docs/how-to/billing/' },
             { label: 'Troubleshooting', link: '/docs/how-to/troubleshooting/' },
@@ -105,6 +106,7 @@ export default defineConfig({
             { label: 'KiCad', link: '/docs/cookbook/kicad/' },
             { label: 'Rhino', link: '/docs/cookbook/rhino/' },
             { label: 'Zotero', link: '/docs/cookbook/zotero/' },
+            { label: 'Obsidian', link: '/docs/cookbook/obsidian/' },
           ],
         },
         {
